@@ -12,7 +12,7 @@ set -euo pipefail
 # Determine repository root and target directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
-TARGET_DIR="${ROOT_DIR}/03_HTML_Visualizations/Kartik_Gupta_Worksheets"
+TARGET_DIR="/tmp/kartik_dl_worksheets_static"
 WORKSHEETS_DIR="${ROOT_DIR}/02_Worksheets"
 HTML_VIS_DIR="${ROOT_DIR}/03_HTML_Visualizations"
 COMPETITION_MAT_DIR="${ROOT_DIR}/04_Notebooks/Kaggle_Competition_01_Flagged_or_Fraud_14_Sep_2026/Materials"
@@ -49,6 +49,14 @@ while [[ $# -gt 0 ]]; do
             ;;
         --resnet)
             URL_PATH="worksheet11_inception_resnet.html"
+            shift
+            ;;
+        --lstm)
+            URL_PATH="lstm-gru-worksheet.html"
+            shift
+            ;;
+        --transformer)
+            URL_PATH="worksheet13_transformer.html"
             shift
             ;;
         --port|-p)
@@ -173,6 +181,8 @@ mkdir -p "${WORKSHEETS_DIR}" "${HTML_VIS_DIR}" "${COMPETITION_MAT_DIR}"
 [ -f "${TARGET_DIR}/worksheet09_cnn.html" ] && cp "${TARGET_DIR}/worksheet09_cnn.html" "${WORKSHEETS_DIR}/Worksheet_09_CNN_From_Pixels_to_Patterns_Interactive.html"
 [ -f "${TARGET_DIR}/worksheet10_architectures.html" ] && cp "${TARGET_DIR}/worksheet10_architectures.html" "${WORKSHEETS_DIR}/Worksheet_10_Inside_LeNet_AlexNet_VGG16_Interactive.html"
 [ -f "${TARGET_DIR}/worksheet11_inception_resnet.html" ] && cp "${TARGET_DIR}/worksheet11_inception_resnet.html" "${WORKSHEETS_DIR}/Worksheet_11_Inception_and_ResNet_Interactive.html"
+[ -f "${TARGET_DIR}/lstm-gru-worksheet.html" ] && cp "${TARGET_DIR}/lstm-gru-worksheet.html" "${WORKSHEETS_DIR}/Worksheet_12_LSTM_and_GRU_Interactive.html"
+[ -f "${TARGET_DIR}/worksheet13_transformer.html" ] && cp "${TARGET_DIR}/worksheet13_transformer.html" "${WORKSHEETS_DIR}/Worksheet_13_The_Transformer_Interactive.html"
 [ -f "${TARGET_DIR}/worksheet07_momentum_nag.html" ] && cp "${TARGET_DIR}/worksheet07_momentum_nag.html" "${WORKSHEETS_DIR}/Worksheet_07_Momentum_EWMA_and_NAG_Interactive.html"
 [ -f "${TARGET_DIR}/worksheet08_adaptive_lr.html" ] && cp "${TARGET_DIR}/worksheet08_adaptive_lr.html" "${WORKSHEETS_DIR}/Worksheet_08_Adaptive_Learning_AdaGrad_RMSProp_and_Adam_Interactive.html"
 [ -f "${TARGET_DIR}/backprop_worksheet_output_layer.html" ] && cp "${TARGET_DIR}/backprop_worksheet_output_layer.html" "${WORKSHEETS_DIR}/Worksheet_04_Backpropagation_Output_Layer_Interactive.html"
@@ -182,6 +192,8 @@ mkdir -p "${WORKSHEETS_DIR}" "${HTML_VIS_DIR}" "${COMPETITION_MAT_DIR}"
 [ -f "${TARGET_DIR}/worksheet09_cnn.html" ] && cp "${TARGET_DIR}/worksheet09_cnn.html" "${HTML_VIS_DIR}/Module_10_Worksheet_09_CNN_Pixels_to_Patterns_Interactive.html"
 [ -f "${TARGET_DIR}/worksheet10_architectures.html" ] && cp "${TARGET_DIR}/worksheet10_architectures.html" "${HTML_VIS_DIR}/Module_11_Worksheet_10_Inside_LeNet_AlexNet_VGG16_Interactive.html"
 [ -f "${TARGET_DIR}/worksheet11_inception_resnet.html" ] && cp "${TARGET_DIR}/worksheet11_inception_resnet.html" "${HTML_VIS_DIR}/Module_12_Worksheet_11_Inception_and_ResNet_Interactive.html"
+[ -f "${TARGET_DIR}/lstm-gru-worksheet.html" ] && cp "${TARGET_DIR}/lstm-gru-worksheet.html" "${HTML_VIS_DIR}/Module_14_Worksheet_12_LSTM_and_GRU_Interactive.html"
+[ -f "${TARGET_DIR}/worksheet13_transformer.html" ] && cp "${TARGET_DIR}/worksheet13_transformer.html" "${HTML_VIS_DIR}/Module_16_Worksheet_13_The_Transformer_Interactive.html"
 
 # Competition materials copies
 if [ -d "${TARGET_DIR}/fraud_competition/materials" ]; then

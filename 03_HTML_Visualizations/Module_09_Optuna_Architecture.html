@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anatomy of an Optuna study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF9F6;
+    --ink:#132036;
+    --ink-soft:#3B4A63;
+    --muted:#68768C;
+    --line-blue:#2E6E9E;
+    --line-faint:rgba(46,110,158,0.16);
+    --grid-line:rgba(46,110,158,0.09);
+    --amber:#C17E2A;
+    --amber-soft:#F3E3CC;
+    --teal:#1B7F79;
+    --teal-soft:#D9ECE9;
+    --card-bg:#FFFFFF;
+    --border:rgba(19,32,54,0.16);
+    --border-strong:rgba(19,32,54,0.32);
+    --max:1040px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+
+  .corner{position:fixed;width:22px;height:22px;pointer-events:none;z-index:5;opacity:0.55;}
+  .corner::before,.corner::after{content:"";position:absolute;background:var(--line-blue);}
+  .corner::before{width:100%;height:1px;top:50%;left:0;}
+  .corner::after{height:100%;width:1px;left:50%;top:0;}
+  .corner.tl{top:14px;left:14px;}
+  .corner.tr{top:14px;right:14px;}
+  .corner.bl{bottom:14px;left:14px;}
+  .corner.br{bottom:14px;right:14px;}
+
+  .sheet{max-width:var(--max);margin:0 auto;padding:56px 32px 0;}
+
+  .sheet-header{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;letter-spacing:0.06em;color:var(--muted);
+    border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:40px;
+  }
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:clamp(32px,5vw,50px);
+    line-height:1.08;
+    margin:0 0 18px;
+    max-width:14ch;
+  }
+  .sub{
+    font-size:17px;color:var(--ink-soft);max-width:56ch;margin:0 0 48px;
+  }
+  code, .code-inline{font-family:'IBM Plex Mono', monospace; font-size:0.92em; background:var(--teal-soft); color:#0E4F4A; padding:0.12em 0.4em; border-radius:2px;}
+
+  section{margin:0 0 84px;}
+  h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:24px;
+    margin:0 0 28px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .fig{font-family:'IBM Plex Mono', monospace;font-size:13px;color:var(--line-blue);font-weight:500;}
+
+  /* diagram */
+  .diagram-frame{
+    border:1px solid var(--border);
+    background:var(--card-bg);
+    padding:12px;
+  }
+  .diagram-frame svg{display:block;width:100%;height:auto;}
+  .diagram-caption{
+    margin-top:10px;font-size:12.5px;color:var(--muted);font-family:'IBM Plex Mono', monospace;
+  }
+  .node-box{fill:var(--card-bg);stroke:var(--ink);stroke-width:1;}
+  .node-title{font-family:'Space Grotesk', sans-serif;font-weight:600;font-size:15px;fill:var(--ink);}
+  .node-sub{font-family:'IBM Plex Mono', monospace;font-size:11px;fill:var(--muted);}
+  .node-step{font-family:'IBM Plex Mono', monospace;font-size:11px;fill:var(--ink-soft);}
+  .flow-line{stroke:var(--line-blue);stroke-width:1.25;fill:none;}
+  .flow-line-dash{stroke:var(--line-blue);stroke-width:1;fill:none;stroke-dasharray:3 4;}
+  .flow-label{font-family:'IBM Plex Mono', monospace;font-size:10.5px;fill:var(--line-blue);}
+  .dim{stroke:var(--border-strong);stroke-width:0.75;}
+  .study-outline{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:5 4;}
+  .sampler-fill{fill:var(--teal-soft);}
+  .score-fill{fill:var(--amber-soft);}
+  .ghost{opacity:0.35;}
+  .ghost2{opacity:0.6;}
+  .hl .node-box{stroke:var(--amber);stroke-width:2;}
+  .hl .node-title{fill:var(--amber);}
+
+  /* definitions */
+  .grid{
+    display:grid;grid-template-columns:repeat(4, 1fr);gap:1px;
+    background:var(--border);border:1px solid var(--border);
+  }
+  .card{
+    background:var(--card-bg);padding:22px 20px;cursor:default;
+    transition:background 0.15s ease;
+  }
+  .card:hover{background:#FEFCF7;}
+  .card .tag{
+    font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--line-blue);
+    letter-spacing:0.04em;margin-bottom:10px;display:block;
+  }
+  .card h3{
+    font-family:'Space Grotesk', sans-serif;font-size:17px;font-weight:600;margin:0 0 10px;
+  }
+  .card p{font-size:14px;color:var(--ink-soft);margin:0 0 12px;}
+  .card .via{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono', monospace;}
+
+  /* annotated code */
+  .code-wrap{
+    display:grid;grid-template-columns:1fr;gap:0;
+    border:1px solid var(--border);
+  }
+  pre{
+    margin:0;padding:26px 28px;background:#0F1B2E;overflow-x:auto;
+  }
+  pre code{
+    background:none;color:#DCE6F2;font-size:14px;line-height:1.85;padding:0;
+  }
+  .c-key{color:#7FB6E8;}
+  .c-str{color:#E3B370;}
+  .c-num{color:#B7D99A;}
+  .c-com{color:#6E7F99;}
+  .callout-mark{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:17px;height:17px;border-radius:50%;
+    background:var(--amber);color:#fff;font-size:10.5px;font-weight:600;
+    font-family:'IBM Plex Sans', sans-serif;margin-left:10px;
+  }
+  .callouts{
+    padding:22px 28px;background:var(--card-bg);border-top:1px solid var(--border);
+    display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px;
+  }
+  .callout{display:flex;gap:12px;font-size:13.5px;color:var(--ink-soft);}
+  .callout .num{
+    flex:none;width:17px;height:17px;border-radius:50%;background:var(--amber);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;margin-top:2px;
+  }
+
+  /* parts list */
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{
+    text-align:left;font-family:'IBM Plex Mono', monospace;font-weight:500;font-size:11px;
+    color:var(--muted);letter-spacing:0.04em;padding:0 0 12px;border-bottom:1px solid var(--border-strong);
+  }
+  td{padding:16px 18px 16px 0;border-bottom:1px solid var(--border);vertical-align:top;}
+  tr td:first-child{font-family:'IBM Plex Mono', monospace;font-weight:500;color:var(--ink);white-space:nowrap;}
+  tr td:last-child{font-family:'IBM Plex Mono', monospace;font-size:12.5px;color:var(--line-blue);}
+
+  footer.title-block{
+    border-top:2px solid var(--ink);
+    margin-top:20px;padding:16px 0 40px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--muted);letter-spacing:0.03em;
+  }
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;}
+    .callouts{grid-template-columns:1fr;}
+    .sheet{padding:40px 18px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<div class="sheet">
+
+  <div class="sheet-header">
+    <span>OPTUNA — HYPERPARAMETER SEARCH</span>
+    <span>SHEET 01 / 01 &nbsp;·&nbsp; SCALE NTS</span>
+  </div>
+
+  <h1>Anatomy of an Optuna study</h1>
+  <p class="sub">Four moving parts run the same loop, over and over: a study asks its sampler for hyperparameters, hands them to your objective function inside a trial, and remembers what came back.</p>
+
+  <section class="diagram-section">
+    <h2><span class="fig">FIG. 1</span> One optimization loop</h2>
+    <div class="diagram-frame">
+      <svg viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="50" width="920" height="380" class="study-outline"/>
+        <text x="60" y="82" class="node-title display">STUDY</text>
+        <text x="60" y="100" class="node-sub">optuna.create_study(direction="maximize")</text>
+
+        <g id="node-sampler">
+          <rect x="60" y="130" width="190" height="100" rx="2" class="node-box sampler-fill"/>
+          <text x="80" y="160" class="node-title">SAMPLER</text>
+          <text x="80" y="180" class="node-sub">persists across every</text>
+          <text x="80" y="194" class="node-sub">trial in the study</text>
+          <text x="80" y="216" class="node-sub">TPE · random · CMA-ES</text>
+        </g>
+
+        <g class="ghost">
+          <rect x="316" y="176" width="290" height="190" rx="2" class="node-box"/>
+        </g>
+        <g class="ghost2">
+          <rect x="304" y="164" width="290" height="190" rx="2" class="node-box"/>
+        </g>
+        <g id="node-trial">
+          <rect x="292" y="152" width="290" height="200" rx="2" class="node-box"/>
+          <text x="312" y="182" class="node-title">TRIAL</text>
+          <text x="312" y="200" class="node-sub">one call to objective(trial)</text>
+          <line x1="312" y1="212" x2="574" y2="212" class="dim"/>
+          <text x="312" y="234" class="node-step">1 &nbsp;suggest hyperparameters</text>
+          <text x="312" y="256" class="node-step">2 &nbsp;build &amp; train a model</text>
+          <text x="312" y="278" class="node-step">3 &nbsp;evaluate on held-out data</text>
+          <text x="312" y="300" class="node-step">4 &nbsp;return a score</text>
+        </g>
+
+        <g id="node-objective">
+          <text x="312" y="330" class="node-sub" font-style="italic">↳ this whole card is the objective function</text>
+        </g>
+
+        <path d="M250 190 L292 226" class="flow-line" marker-end="url(#arrow)"/>
+        <text x="222" y="182" class="flow-label" text-anchor="middle">suggest_*()</text>
+
+        <g id="node-score">
+          <rect x="700" y="180" width="180" height="80" rx="2" class="node-box score-fill"/>
+          <text x="720" y="210" class="node-title">SCORE</text>
+          <text x="720" y="230" class="node-sub">returned to the study</text>
+        </g>
+        <path d="M582 230 L700 220" class="flow-line" marker-end="url(#arrow)"/>
+
+        <path d="M790 180 C 790 100, 260 100, 250 130" class="flow-line-dash" marker-end="url(#arrow)"/>
+        <text x="520" y="94" class="flow-label" text-anchor="middle">updates the sampler's internal model</text>
+
+        <g id="node-best">
+          <rect x="700" y="300" width="180" height="80" rx="2" class="node-box"/>
+          <text x="720" y="330" class="node-title" font-size="14">study.best_trial</text>
+          <text x="720" y="350" class="node-sub">keeps the highest score</text>
+          <text x="720" y="364" class="node-sub">seen so far</text>
+        </g>
+        <path d="M790 260 L790 300" class="flow-line" marker-end="url(#arrow)"/>
+
+        <path d="M700 360 C 640 400, 460 400, 400 352" class="flow-line-dash" marker-end="url(#arrow)"/>
+        <text x="550" y="416" class="flow-label" text-anchor="middle">repeats until n_trials is reached</text>
+
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--line-blue)" stroke-width="1.4"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+    <p class="diagram-caption">the sampler sits outside any single trial — it is the one thing in this loop that remembers all of them.</p>
+  </section>
+
+  <section class="definitions">
+    <h2><span class="fig">§</span> Four parts, one loop</h2>
+    <div class="grid">
+      <div class="card" data-part="node-study">
+        <span class="tag">01 — CONTAINER</span>
+        <h3>Study</h3>
+        <p>The optimization run as a whole. Created once, it owns the sampler, launches every trial, and keeps a record of the best one.</p>
+        <span class="via">optuna.create_study()</span>
+      </div>
+      <div class="card" data-part="node-sampler">
+        <span class="tag">02 — STRATEGY</span>
+        <h3>Sampler</h3>
+        <p>Decides which hyperparameters to try next. It watches every past trial's result and shifts its guesses toward promising regions.</p>
+        <span class="via">study.sampler — default: TPESampler</span>
+      </div>
+      <div class="card" data-part="node-trial">
+        <span class="tag">03 — ATTEMPT</span>
+        <h3>Trial</h3>
+        <p>One specific set of hyperparameter values, tried exactly once. It's the object your objective function receives and questions.</p>
+        <span class="via">passed in automatically as trial</span>
+      </div>
+      <div class="card" data-part="node-objective">
+        <span class="tag">04 — YOUR CODE</span>
+        <h3>Objective function</h3>
+        <p>The function you write: ask the trial for values, train a model, measure it, return a score. Everything else is Optuna's job.</p>
+        <span class="via">study.optimize(objective, n_trials=N)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h2><span class="fig">FIG. 2</span> What an objective function looks like</h2>
+    <div class="code-wrap">
+      <pre><code><span class="c-key">def</span> objective(trial):<span class="callout-mark">1</span>
+    lr = trial.suggest_float(<span class="c-str">"lr"</span>, <span class="c-num">1e-5</span>, <span class="c-num">1e-1</span>, log=<span class="c-key">True</span>)<span class="callout-mark">2</span>
+    layers = trial.suggest_int(<span class="c-str">"layers"</span>, <span class="c-num">1</span>, <span class="c-num">5</span>)<span class="callout-mark">2</span>
+
+    model = build_model(layers)<span class="callout-mark">3</span>
+    train(model, lr=lr)<span class="callout-mark">3</span>
+
+    accuracy = evaluate(model)<span class="callout-mark">4</span>
+    <span class="c-key">return</span> accuracy<span class="callout-mark">5</span></code></pre>
+      <div class="callouts">
+        <div class="callout"><span class="num">1</span>Optuna calls this once per trial, handing it a fresh trial object.</div>
+        <div class="callout"><span class="num">2</span>Every suggest_* call defines your search space and asks the sampler for a value.</div>
+        <div class="callout"><span class="num">3</span>Ordinary code — build and train a model using whatever the trial suggested.</div>
+        <div class="callout"><span class="num">4</span>Measure how well it did, usually on data the model hasn't seen.</div>
+        <div class="callout"><span class="num">5</span>Whatever you return is the number Optuna tries to maximize or minimize.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="parts-list">
+    <h2><span class="fig">§</span> Reference</h2>
+    <table>
+      <thead>
+        <tr><th>Term</th><th>What it is</th><th>How you meet it</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Study</td><td>The full search: owns the sampler, runs every trial, tracks the best result.</td><td>optuna.create_study()</td></tr>
+        <tr><td>Trial</td><td>One attempt — one specific combination of hyperparameter values.</td><td>the trial argument inside objective</td></tr>
+        <tr><td>Sampler</td><td>The algorithm choosing what to try next, learning from every past trial.</td><td>study.sampler</td></tr>
+        <tr><td>Objective fn</td><td>The function you write: train, evaluate, return a score.</td><td>study.optimize(objective, n_trials=N)</td></tr>
+        <tr><td>suggest_*()</td><td>Asks the sampler for one value, and defines that value's search space.</td><td>trial.suggest_float / _int / _categorical</td></tr>
+        <tr><td>best_trial</td><td>The single trial with the best score seen so far in the study.</td><td>study.best_value, study.best_params</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="title-block">
+    <span>OPTUNA STUDY / TRIAL / SAMPLER / OBJECTIVE</span>
+    <span>REV 1.0</span>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.card').forEach(function(card){
+    var part = card.getAttribute('data-part');
+    var node = document.getElementById(part);
+    if(!node) return;
+    card.addEventListener('mouseenter', function(){ node.classList.add('hl'); });
+    card.addEventListener('mouseleave', function(){ node.classList.remove('hl'); });
+  });
+</script>
+
+</body>
+</html>

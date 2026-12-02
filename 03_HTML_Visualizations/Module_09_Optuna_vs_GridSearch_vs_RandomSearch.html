@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grid vs random vs Optuna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#132036; --ink-soft:#3B4A63; --muted:#68768C;
+    --line-blue:#2E6E9E; --grid-line:rgba(46,110,158,0.09);
+    --amber:#C17E2A; --amber-soft:#F3E3CC;
+    --gray-dot:#9AA6B8;
+    --border:rgba(19,32,54,0.16); --border-strong:rgba(19,32,54,0.32);
+    --card-bg:#FFFFFF; --max:1040px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 28px);
+    color:var(--ink); font-family:'IBM Plex Sans', sans-serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:var(--max);margin:0 auto;padding:56px 32px 40px;}
+  .sheet-header{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;letter-spacing:0.06em;color:var(--muted);font-family:'IBM Plex Mono', monospace;
+    border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:40px;
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;font-weight:600;
+    font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 16px;max-width:20ch;
+  }
+  .sub{font-size:16.5px;color:var(--ink-soft);max-width:64ch;margin:0 0 48px;}
+
+  .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:16px;}
+  .panel{background:var(--card-bg);padding:20px 20px 22px;}
+  .panel h3{
+    font-family:'Space Grotesk', sans-serif;font-size:16px;font-weight:600;margin:0 0 4px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .panel .verdict{
+    font-family:'IBM Plex Mono', monospace;font-size:10.5px;letter-spacing:0.02em;
+    padding:2px 8px;border-radius:2px;
+  }
+  .verdict.weak{background:#F1E9E2;color:#8A6A47;}
+  .verdict.mid{background:#EAE6DC;color:#6B6250;}
+  .verdict.strong{background:var(--amber-soft);color:#8A5A18;}
+  .panel svg{display:block;width:100%;height:auto;margin:10px 0 8px;}
+  .panel .stat{font-family:'IBM Plex Mono', monospace;font-size:12px;color:var(--muted);}
+  .panel .stat b{color:var(--ink);}
+  .axis-label{font-family:'IBM Plex Mono', monospace;font-size:9.5px;fill:var(--muted);}
+  .dot-explore{fill:var(--gray-dot);}
+  .dot-hit{fill:var(--amber);}
+  .zone{fill:var(--amber);opacity:0.14;stroke:var(--amber);stroke-width:0.75;stroke-dasharray:3 3;fill-opacity:0.14;}
+
+  .legend{display:flex;gap:18px;margin:18px 0 48px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--muted);}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .legend i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+
+  section{margin:0 0 56px;}
+  h2{font-family:'Space Grotesk', sans-serif;font-weight:600;font-size:22px;margin:0 0 24px;display:flex;align-items:baseline;gap:12px;}
+  h2 .fig{font-family:'IBM Plex Mono', monospace;font-size:13px;color:var(--line-blue);font-weight:500;}
+
+  .barchart{border:1px solid var(--border);background:var(--card-bg);padding:26px 28px 20px;}
+  .bar-row{display:grid;grid-template-columns:120px 1fr 60px;align-items:center;gap:14px;margin-bottom:16px;font-size:13.5px;}
+  .bar-row .label{font-family:'IBM Plex Mono', monospace;color:var(--ink-soft);}
+  .bar-track{background:#EFEDE7;height:16px;position:relative;}
+  .bar-fill{height:100%;background:var(--line-blue);}
+  .bar-fill.win{background:var(--amber);}
+  .bar-row .value{font-family:'IBM Plex Mono', monospace;text-align:right;color:var(--ink);}
+  .barchart .note{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  .verdict-box{
+    border:1px solid var(--border-strong);background:var(--card-bg);
+    padding:24px 26px;display:flex;gap:18px;align-items:flex-start;
+  }
+  .verdict-box .mark{
+    font-family:'Space Grotesk', sans-serif;font-weight:700;font-size:22px;color:var(--amber);flex:none;
+  }
+  .verdict-box p{margin:0;font-size:15.5px;color:var(--ink-soft);max-width:70ch;}
+  .verdict-box strong{color:var(--ink);}
+
+  footer.title-block{
+    border-top:2px solid var(--ink);margin-top:8px;padding:16px 0 0;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--muted);letter-spacing:0.03em;
+  }
+
+  @media (max-width:820px){
+    .panels{grid-template-columns:1fr;}
+    .bar-row{grid-template-columns:90px 1fr 50px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="sheet-header">
+    <span>OPTUNA — SEARCH STRATEGY COMPARISON</span>
+    <span>SHEET 02 / 02 &nbsp;·&nbsp; SCALE NTS</span>
+  </div>
+
+  <h1>Grid vs random vs Optuna — same 25 trials, same search space</h1>
+  <p class="sub">Each panel below spends the identical trial budget — 25 tries — over the same two-hyperparameter space. The amber zone is where accuracy is actually good. Watch where the trials land.</p>
+
+  <div class="panels">
+
+    <div class="panel">
+      <h3>Grid search <span class="verdict weak">blind</span></h3>
+      <svg viewBox="0 0 300 220">
+        <ellipse cx="215" cy="70" rx="55" ry="42" class="zone"/>
+        <line x1="20" y1="10" x2="20" y2="200" stroke="var(--border-strong)" stroke-width="0.75"/>
+        <line x1="20" y1="200" x2="280" y2="200" stroke="var(--border-strong)" stroke-width="0.75"/>
+        <text x="150" y="216" text-anchor="middle" class="axis-label">learning rate &#8594;</text>
+        <g>
+          <circle cx="40" cy="40" r="4" class="dot-explore"/><circle cx="90" cy="40" r="4" class="dot-explore"/><circle cx="140" cy="40" r="4" class="dot-explore"/><circle cx="190" cy="40" r="4" class="dot-hit"/><circle cx="240" cy="40" r="4" class="dot-hit"/>
+          <circle cx="40" cy="80" r="4" class="dot-explore"/><circle cx="90" cy="80" r="4" class="dot-explore"/><circle cx="140" cy="80" r="4" class="dot-explore"/><circle cx="190" cy="80" r="4" class="dot-hit"/><circle cx="240" cy="80" r="4" class="dot-hit"/>
+          <circle cx="40" cy="120" r="4" class="dot-explore"/><circle cx="90" cy="120" r="4" class="dot-explore"/><circle cx="140" cy="120" r="4" class="dot-explore"/><circle cx="190" cy="120" r="4" class="dot-explore"/><circle cx="240" cy="120" r="4" class="dot-explore"/>
+          <circle cx="40" cy="160" r="4" class="dot-explore"/><circle cx="90" cy="160" r="4" class="dot-explore"/><circle cx="140" cy="160" r="4" class="dot-explore"/><circle cx="190" cy="160" r="4" class="dot-explore"/><circle cx="240" cy="160" r="4" class="dot-explore"/>
+          <circle cx="40" cy="190" r="4" class="dot-explore"/><circle cx="90" cy="190" r="4" class="dot-explore"/><circle cx="140" cy="190" r="4" class="dot-explore"/><circle cx="190" cy="190" r="4" class="dot-explore"/><circle cx="240" cy="190" r="4" class="dot-explore"/>
+        </g>
+      </svg>
+      <p class="stat"><b>4 / 25</b> trials land in the good zone — only because the fixed spacing happened to line up.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Random search <span class="verdict weak">luck</span></h3>
+      <svg viewBox="0 0 300 220">
+        <ellipse cx="215" cy="70" rx="55" ry="42" class="zone"/>
+        <line x1="20" y1="10" x2="20" y2="200" stroke="var(--border-strong)" stroke-width="0.75"/>
+        <line x1="20" y1="200" x2="280" y2="200" stroke="var(--border-strong)" stroke-width="0.75"/>
+        <text x="150" y="216" text-anchor="middle" class="axis-label">learning rate &#8594;</text>
+        <g>
+          <circle cx="35" cy="150" r="4" class="dot-explore"/><circle cx="60" cy="30" r="4" class="dot-explore"/><circle cx="95" cy="175" r="4" class="dot-explore"/><circle cx="120" cy="55" r="4" class="dot-explore"/><circle cx="150" cy="190" r="4" class="dot-explore"/>
+          <circle cx="170" cy="25" r="4" class="dot-explore"/><circle cx="185" cy="140" r="4" class="dot-explore"/><circle cx="200" cy="95" r="4" class="dot-hit"/><circle cx="210" cy="60" r="4" class="dot-hit"/><circle cx="225" cy="155" r="4" class="dot-explore"/>
+          <circle cx="245" cy="35" r="4" class="dot-explore"/><circle cx="260" cy="180" r="4" class="dot-explore"/><circle cx="70" cy="110" r="4" class="dot-explore"/><circle cx="140" cy="20" r="4" class="dot-explore"/><circle cx="255" cy="90" r="4" class="dot-hit"/>
+          <circle cx="45" cy="60" r="4" class="dot-explore"/><circle cx="115" cy="130" r="4" class="dot-explore"/><circle cx="190" cy="15" r="4" class="dot-explore"/><circle cx="230" cy="200" r="4" class="dot-explore"/><circle cx="30" cy="20" r="4" class="dot-explore"/>
+          <circle cx="160" cy="165" r="4" class="dot-explore"/><circle cx="270" cy="45" r="4" class="dot-explore"/><circle cx="105" cy="90" r="4" class="dot-explore"/><circle cx="50" cy="190" r="4" class="dot-explore"/><circle cx="235" cy="115" r="4" class="dot-explore"/>
+        </g>
+      </svg>
+      <p class="stat"><b>3 / 25</b> trials land in the good zone — scattered everywhere, no better than the grid by chance alone.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Optuna (TPE) <span class="verdict strong">learns</span></h3>
+      <svg viewBox="0 0 300 220">
+        <ellipse cx="215" cy="70" rx="55" ry="42" class="zone"/>
+        <line x1="20" y1="10" x2="20" y2="200" stroke="var(--border-strong)" stroke-width="0.75"/>
+        <line x1="20" y1="200" x2="280" y2="200" stroke="var(--border-strong)" stroke-width="0.75"/>
+        <text x="150" y="216" text-anchor="middle" class="axis-label">learning rate &#8594;</text>
+        <g>
+          <circle cx="40" cy="170" r="4" class="dot-explore"/><circle cx="80" cy="40" r="4" class="dot-explore"/><circle cx="130" cy="190" r="4" class="dot-explore"/><circle cx="165" cy="20" r="4" class="dot-explore"/><circle cx="230" cy="190" r="4" class="dot-explore"/>
+          <circle cx="260" cy="150" r="4" class="dot-explore"/><circle cx="60" cy="90" r="4" class="dot-explore"/><circle cx="190" cy="15" r="4" class="dot-explore"/>
+          <circle cx="200" cy="80" r="4" class="dot-hit"/><circle cx="210" cy="65" r="4" class="dot-hit"/><circle cx="220" cy="75" r="4" class="dot-hit"/><circle cx="205" cy="60" r="4" class="dot-hit"/><circle cx="225" cy="60" r="4" class="dot-hit"/>
+          <circle cx="215" cy="90" r="4" class="dot-hit"/><circle cx="230" cy="70" r="4" class="dot-hit"/><circle cx="195" cy="70" r="4" class="dot-hit"/><circle cx="240" cy="80" r="4" class="dot-hit"/><circle cx="210" cy="50" r="4" class="dot-hit"/>
+          <circle cx="225" cy="90" r="4" class="dot-hit"/><circle cx="200" cy="55" r="4" class="dot-hit"/><circle cx="235" cy="65" r="4" class="dot-hit"/><circle cx="215" cy="55" r="4" class="dot-hit"/><circle cx="205" cy="90" r="4" class="dot-hit"/>
+          <circle cx="220" cy="50" r="4" class="dot-hit"/>
+        </g>
+      </svg>
+      <p class="stat"><b>17 / 25</b> trials land in the good zone — the first 8 explore broadly, then it commits to what worked.</p>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--gray-dot);"></i>exploring trial</span>
+    <span><i style="background:var(--amber);"></i>trial in the good region</span>
+  </div>
+
+  <section>
+    <h2><span class="fig">FIG. 3</span> Best accuracy found, same 25-trial budget</h2>
+    <div class="barchart">
+      <div class="bar-row">
+        <span class="label">Grid search</span>
+        <div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div>
+        <span class="value">0.84</span>
+      </div>
+      <div class="bar-row">
+        <span class="label">Random search</span>
+        <div class="bar-track"><div class="bar-fill" style="width:80%;"></div></div>
+        <span class="value">0.86</span>
+      </div>
+      <div class="bar-row">
+        <span class="label">Optuna</span>
+        <div class="bar-track"><div class="bar-fill win" style="width:94%;"></div></div>
+        <span class="value">0.94</span>
+      </div>
+      <p class="note">Illustrative numbers to show the shape of the effect — actual gaps depend on the problem, search space, and trial budget.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="fig">§</span> Why</h2>
+    <div class="verdict-box">
+      <span class="mark">&#8594;</span>
+      <p><strong>Grid and random search try trial N without knowing anything about trials 1 through N-1.</strong> Optuna's sampler reads every past result before choosing the next trial — so instead of spreading its budget evenly (or randomly) across the whole space, it spends most of its trials where the evidence says the good region is. Same budget, same space — Optuna just doesn't forget.</p>
+    </div>
+  </section>
+
+  <footer class="title-block">
+    <span>GRID / RANDOM / OPTUNA — SEARCH PATTERN COMPARISON</span>
+    <span>REV 1.0</span>
+  </footer>
+
+</div>
+</body>
+</html>
