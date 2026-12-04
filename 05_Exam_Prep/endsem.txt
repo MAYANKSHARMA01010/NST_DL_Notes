@@ -1,0 +1,84 @@
+Deep Learning – End-Semester Examination Structure & Syllabus
+
+Course Code: CSA01C3302
+Course Name: Deep Learning
+Programme: B.Tech CS & AI (Batch 2024, Semester V)
+Total Marks: 100
+
+====================================================================
+OFFICIAL EXAMINATION STRUCTURE (2 Components)
+====================================================================
+
+1. Part I: System-Based Coding Examination — 60 Marks (60% Weightage)
+   - Questions: 4 coding questions
+   - Duration: 1 hour 30 minutes
+   - Coverage (from Deep_Learning_EndSem_Syllabus.xlsx):
+     * Forward & backward propagation; optimizer updates; CNN output dimensions & receptive fields
+     * RNN or LSTM sequence processing; attention calculations; transfer learning & autoencoder losses
+     * Transformer fine-tuning, LoRA-style adaptation, quantization or deployment pseudocode/code
+
+2. Part II: Written Examination — 40 Marks (40% Weightage)
+   - Duration: 1 hour 30 minutes
+   - Calculator: Allowed
+   - Section A: Objective Questions (20 questions × 1 mark = 20 marks)
+     * Multiple-Choice Questions (MCQs): 5 questions × 1 = 5 marks
+     * Match the Following:              5 questions × 1 = 5 marks
+     * Fill in the Blanks:               5 questions × 1 = 5 marks
+     * True / False Statements:          5 questions × 1 = 5 marks
+   - Section B: Conceptual and Numerical Questions — 20 marks
+
+Weightage Rule:
+Topics covered in lectures conducted AFTER the Mid-Semester Examination carry MORE weightage than those covered before the Mid-Semester Examination.
+
+====================================================================
+OFFICIAL SYLLABUS UNITS (Deep_Learning_EndSem_Syllabus.xlsx)
+====================================================================
+
+Unit 1. Feed-Forward Neural Networks (Lectures 1–4)
+  Perceptron, linear models, XOR, shallow networks, activation functions
+  (Sigmoid, Tanh, ReLU, Leaky ReLU, ELU, GELU, Softmax), UAT, depth/width
+  tradeoffs, MLE & loss functions (MSE, MAE, Cross-Entropy, Hinge),
+  computational graphs, backpropagation, gradient flow, vanishing/exploding gradients.
+
+Unit 2. Neural-Network Optimization (Lectures 5–6)
+  Vanilla GD, SGD, Mini-Batch GD, fixed LR & LR scheduling,
+  EWMA, SGD with Momentum, Nesterov Accelerated Gradient (NAG),
+  AdaGrad, RMSProp, Adam, AdamW.
+
+Unit 3. Generalization and Regularization (Lectures 7–9)
+  Underfitting, overfitting, bias–variance tradeoff, double descent,
+  L1/L2 regularization, Dropout, Batch Normalization, Early Stopping,
+  weight initialization (Zero, Constant, Random, Xavier/Glorot, He/Kaiming).
+
+Unit 4. Convolutional Neural Networks (Lectures 10–12)
+  Filters/kernels, stride, padding, feature maps, pooling, receptive field,
+  translation invariance, AlexNet, VGG, shattered gradients, residual connections,
+  ResNet, Inception, depthwise separable convolutions, transfer learning
+  (pretrained models, feature extraction, freezing, data augmentation).
+
+Unit 5. Sequence Modelling and NLP (Lectures 13–16)
+  Sequential data, RNN unrolling, long-term dependencies, LSTM, GRU,
+  bidirectional RNNs, tokenization, BoW, TF-IDF, word embeddings (CBOW, GloVe),
+  Encoder-Decoder architecture, context vector bottleneck,
+  Bahdanau (additive) & Luong (multiplicative) attention, cross-attention.
+
+Unit 6. Transformers (Lectures 17–19)
+  Dot-product & scaled self-attention, attention coefficients, positional encoding,
+  multi-head attention, transformer layers, Layer Normalization, masked (causal)
+  self-attention, encoder-only (BERT) vs decoder-only (GPT) families,
+  pretraining objectives (MLM / next-token prediction), pretrain-finetune paradigm.
+
+Unit 7. Vision Transformers (Lecture 20)
+  Motivation over CNNs, image patching, linear projection of patches,
+  [CLS] token, positional embeddings, ViT architecture, ViT vs CNN tradeoffs.
+
+Unit 8. Autoencoders and VAEs (Lectures 21–23)
+  Dimensionality reduction basics, latent space intuition, reconstruction vs generation,
+  undercomplete autoencoders (bottleneck, reconstruction loss), sparse & denoising
+  autoencoders, manifold learning, anomaly detection, VAEs (stochastic encoder/decoder,
+  probabilistic latent space, reparameterization trick, KL divergence, generation).
+
+Topic Tree Extension — AI Engineering: Deployment & LLM Basics (Lectures 24–25)
+  Transformer fine-tuning, layer freezing, low-rank approximation & LoRA,
+  instruction tuning, knowledge distillation, quantization basics (INT8),
+  edge deployment, model tracking (Weights & Biases).

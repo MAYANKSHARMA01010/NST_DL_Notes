@@ -4,11 +4,18 @@ notebook
 ipykernel
 ipywidgets
 
-# Deep Learning Frameworks
+# Deep Learning Frameworks & Vision/NLP Libraries
 torch
 torchvision
 torchaudio
 keras
+tensorflow
+transformers
+datasets
+timm
+
+# Hyperparameter Optimization
+optuna
 
 # Data Science & Numerical Computing
 numpy
@@ -23,7 +30,11 @@ plotly
 graphviz
 torchviz
 
-# Utilities, Image Processing & Networking
+# Utilities, Document Parsing & Networking
 Pillow
 tqdm
 requests
+gdown
+python-docx
+openpyxl
+reportlab

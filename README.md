@@ -52,13 +52,20 @@ DL/
 │   ├── Kaggle_Competition_01_Flagged_or_Fraud_14_Sep_2026/ # In-class Kaggle competition, dataset & solution
 │   │   └── Materials/                                  # Instructor card code, reference solutions, and guides
 │   └── Pratice/
-├── docs/                      # Course documentation, guides & interview preparation
+├── 05_Exam_Prep/              # End-Semester Exam Pattern, Coding Exam Prep, Objective & Subjective/Numerical Banks
+│   ├── endsem.txt                                  # Official End-Sem exam pattern, 60/40 split & syllabus units
+│   ├── DL_Practice_Coding_Exam.ipynb               # 60-mark System-Based Coding Exam prep (6 PyTorch problems + solutions)
+│   ├── DL_Practice_Coding_Exam_Guide.md            # Coding exam checklist, PyTorch boilerplate & pitfalls
+│   ├── DL_Practice_Objective_Bank.pdf              # Section A (MCQ, Match, Fill-in-the-blanks, T/F) + Answer Key (.md/.pdf)
+│   └── DL_Practice_Subjective_and_Numerical_Bank.pdf # Section B (24 derivations + 18 numericals) + Answer Key (.md/.pdf)
+├── docs/                      # Course documentation, End-Sem master guide & deep dives
+│   ├── 00_DL_EndSem_Master_Study_Guide.md          # Master End-Sem study guide (Units 1–8 + AI Engineering, formulas & links)
 │   ├── CNN_and_Receptive_Fields_Deep_Dive_Guide.md # Comprehensive guide on CNNs, kernel math, and receptive fields
 │   ├── DSA_Core_Interview_Questions_Guide.md       # Teacher's Priority DSA / LeetCode Guide (Two Sum, Stock, Parens, Intervals, Islands)
 │   └── L1_and_L2_Loss_Deep_Dive_Guide.md           # Master guide on L1 (MAE) vs. L2 (MSE) Loss, Gradients, MLE & Outliers
 └── scripts/                   # Workflow scripts for setup and syncing
     ├── launch_jupyter.sh              # Automated .venv and JupyterLab launcher
-    ├── update_all_worksheets.sh       # Master sync for all instructor presentations & worksheets
+    ├── update_all_worksheets.sh       # Master sync for all 4 GitHub instructor repos (Ashwin, Kartik, Sparsh, Arun)
     ├── update_ashwin_presentations.sh # Force-sync & serve Ashwin Tewary's presentations
     └── update_kartik_worksheets.sh    # Force-sync & serve Kartik Gupta's worksheets
 ```
@@ -387,6 +394,20 @@ DL/
 
 ---
 
+## End-Semester Examination Prep (`05_Exam_Prep/`)
+
+*Course `CSA01C3302` · **100 Marks Total:** **60 Marks System-Based Coding Exam** (4 questions, 1 hr 30 min) + **40 Marks Written Exam** (1 hr 30 min, calculator allowed: 20×1 Objective Section A + 20 Conceptual & Numerical Section B). Higher weightage is placed on post-Mid-Semester lectures.*
+
+| Resource | File | Description |
+| :--- | :--- | :--- |
+| **Master End-Sem Study Guide** | [00_DL_EndSem_Master_Study_Guide.md](docs/00_DL_EndSem_Master_Study_Guide.md) | Complete Units 1–8 + Deployment study guide, study order, formula sheets, and cross-links |
+| **Official Structure & Syllabus** | [endsem.txt](05_Exam_Prep/endsem.txt) | Official paper split, 8-unit syllabus, blueprint, and complete topic coverage |
+| **System-Based Coding Prep (60M)** | [DL_Practice_Coding_Exam.ipynb](05_Exam_Prep/DL_Practice_Coding_Exam.ipynb) · [Guide](05_Exam_Prep/DL_Practice_Coding_Exam_Guide.md) | 6 PyTorch exam problems (MLP, Regularization, ResNet/CNN, Bi-LSTM+Attention, Transformer+ViT, VAE+LoRA) with solutions |
+| **Objective Question Bank (20M)** | [DL_Practice_Objective_Bank.pdf](05_Exam_Prep/DL_Practice_Objective_Bank.pdf) ([Markdown](05_Exam_Prep/DL_Practice_Objective_Bank.md)) | 25 MCQs, 4 Match sets (20 pairs), 15 Fill-in-the-blanks, 15 True/False + Answer Key |
+| **Subjective & Numerical Bank (20M)** | [DL_Practice_Subjective_and_Numerical_Bank.pdf](05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.pdf) ([Markdown](05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.md)) | 24 conceptual/derivation questions (Q1–Q24) + 18 calculator-ready numericals (N1–N18) + Step-by-step Key |
+
+---
+
 ### Data Structures & Algorithms: Teacher's Priority Problem Set
 *Foundational problem-solving and technical interview preparation covering core algorithmic patterns: Hashing, Sliding Window, LIFO Stack matching, Interval Sorting, and 2D Grid Graph Traversal.*
 
@@ -405,17 +426,15 @@ DL/
 
 1. **Viewing HTML Visualizations & Interactive Labs**:
    Double click any `.html` file inside `03_HTML_Visualizations/` or `02_Worksheets/` to open it in Chrome, Safari, or your default web browser. All visualizers and simulation labs are completely self-contained and run 100% locally with no web server or Python environment needed.
-2. **Running Notebooks**:
-   Open notebooks locally using:
+2. **Running Notebooks & Environment Setup**:
+   Use the unified launcher (creates `.venv`, installs [requirements.txt](requirements.txt), registers `Python 3 (DL Course)`, and starts JupyterLab):
    ```bash
-   jupyter lab
-   # or
-   jupyter notebook
+   ./scripts/launch_jupyter.sh
    ```
-   Alternatively, open directly in Google Colab or JupyterLab.
+   Alternatively, open notebooks directly in Google Colab or run `jupyter lab` manually.
 3. **Updating & Running Course Presentations & Worksheets Locally**:
-   - **One-Command Master Sync (Both Repositories)**:
-     To update both Ashwin Tewary's presentations and Kartik Gupta's worksheets in a single step, strip `.git`, and organize all files:
+   - **One-Command Master Sync (All 4 GitHub Repositories)**:
+     Sync Ashwin Tewary's presentations, Kartik Gupta's interactive worksheets, Sparsh Bansal's interactive labs & CNN notebooks, and Arun Chauhan's CNN Field Lab in a single step:
      ```bash
      ./scripts/update_all_worksheets.sh
      ```
