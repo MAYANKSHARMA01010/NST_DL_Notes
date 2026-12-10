@@ -53,6 +53,7 @@ DL/
 │   │   └── Materials/                                  # Instructor card code, reference solutions, and guides
 │   └── Pratice/
 ├── 05_Exam_Prep/              # End-Semester Exam Pattern, Coding Exam Prep, Objective & Subjective/Numerical Banks
+│   ├── Past_Assessments/                          # All 3 DL quiz entries: 61 questions, official keys & worked explanations
 │   ├── endsem.txt                                  # Official End-Sem exam pattern, 60/40 split & syllabus units
 │   ├── DL_Practice_Coding_Exam.ipynb               # 60-mark System-Based Coding Exam prep (6 PyTorch problems + solutions)
 │   ├── DL_Practice_Coding_Exam_Guide.md            # Coding exam checklist, PyTorch boilerplate & pitfalls
@@ -391,6 +392,20 @@ DL/
 | **Interactive Presentation (Local)** | [Transfer Learning Presentation](03_HTML_Visualizations/Ashwin_Tewary_Presentations/presentations/transfer-learning/index.html) | Pretrained models, feature extraction, layer freezing, augmentation, and CNN limitations motivating ViTs |
 | **Lab Notebook** | [Lab_20_ViT_Lab.ipynb](04_Notebooks/Lab_20_Autoencoders_and_ViT/Lab_20_ViT_Lab.ipynb) | Lab 20: Vision Transformer (ViT) classification lab |
 | **Lab Notebook** | [Lab_20_Autoencoders.ipynb](04_Notebooks/Lab_20_Autoencoders_and_ViT/Lab_20_Autoencoders.ipynb) | Lab 20: Autoencoders architecture & reconstruction lab |
+
+---
+
+## Past Contest and Midsemester Quizzes
+
+Complete questions, all options, official answers, original diagrams and worked explanations for all **three exposed DL quiz entries**. [Archive index and source notes](05_Exam_Prep/Past_Assessments/README.md) · **[All 61 questions in one PDF](05_Exam_Prep/Past_Assessments/All_DL_Quiz_Solutions.pdf)** · [Quick answer key](05_Exam_Prep/Past_Assessments/Answer_Key.csv).
+
+| Assessment | Date | Questions | Solutions |
+| :--- | :--- | ---: | :--- |
+| Contest 1, 2024 batch | 11 September 2026 | 30 | [PDF](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.pdf) · [Markdown](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.md) |
+| Midsemester quiz | 14 October 2026 | 30 | [PDF](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.pdf) · [Markdown](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.md) |
+| Contest 2, request-created revision | List: 22 November; detail: 27 November 2026 | 1 exposed | [PDF](05_Exam_Prep/Past_Assessments/Contest_02_2026_Revision_Quiz_Solutions.pdf) · [Markdown](05_Exam_Prep/Past_Assessments/Contest_02_2026_Revision_Quiz_Solutions.md) |
+
+Official keys are preserved. Separately labeled study notes flag source contradictions, including Contest 1 Q27 and midsemester Q27. The Contest 2 revision entry currently exposes only one question.
 
 ---
 

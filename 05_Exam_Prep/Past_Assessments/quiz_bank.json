@@ -1,0 +1,1791 @@
+{
+  "course": "Deep Learning, Semester 5, 2024 batch",
+  "retrieved": "11 December 2026",
+  "papers": [
+    {
+      "title": "DL | Contest 1 | Quiz | 2024 Batch",
+      "date": "11 September 2026",
+      "id": "u5y5kcztghin",
+      "filename": "Contest_01_2026_Quiz_Solutions",
+      "key": "contest1",
+      "source_url": "https://my.newtonschool.co/course/p2ldwy3iv8m9/assessment/u5y5kcztghin",
+      "questions": [
+        {
+          "number": 1,
+          "topic": "Tensor reductions",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "Newton School wants to find the total attendance for each section across all 3 days. Consider the following PyTorch tensor:"
+            },
+            {
+              "type": "code",
+              "text": "import torch\n\nattendance = [\n    [45, 50, 38, 42, 47],\n    [40, 44, 35, 39, 41],\n    [48, 52, 40, 45, 49]\n]\nattendance_tensor = torch.tensor(attendance)\ntotal_attendance = __________"
+            },
+            {
+              "type": "text",
+              "text": "Which line of code correctly computes the total attendance for each section across all 3 days?"
+            }
+          ],
+          "options": [
+            "attendance_tensor.sum(dim=1)",
+            "attendance_tensor.sum(dim=0)",
+            "attendance_tensor.mean(dim=0)",
+            "attendance_tensor.sum()"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "dim=0 means we sum down the rows, combining the attendance values for each section across all 3 days.\nFor example, for the first section:\n45 + 40 + 48 = 133"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "topic": "Dense-layer parameter count",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "Consider the neural network architecture shown in the diagram:"
+            },
+            {
+              "type": "image",
+              "path": "assets/3025b2b7fe884637af3f03f392c5cb38.png",
+              "source": "https://d3dyfaf3iutrxo.cloudfront.net/ckeditor_uploads/2026/09/02/3025b2b7fe884637af3f03f392c5cb38.png"
+            },
+            {
+              "type": "text",
+              "text": "How many trainable weights and biases does this network contain in total?"
+            }
+          ],
+          "options": [
+            "168 weights and 25 biases",
+            "193 weights and 24 biases",
+            "168 weights and 24 biases",
+            "193 weights and 25 biases"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Weights between the input layer and Hidden Layer 1: 2×16=32,\nWeights between Hidden Layer 1 and Hidden Layer 2: 16×8=128,\nWeights between Hidden Layer 2 and the output layer: 8×1=8,\nTherefore, the total number of weights is:\n32+128+8=168,\nEach neuron in the hidden and output layers has its own bias:\n16+8+1=25 biases,\nThe input layer does not have trainable biases because it only receives and passes the input values; it does not perform a weighted-sum calculation."
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "topic": "XOR construction",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A student trains a"
+            },
+            {
+              "type": "text",
+              "text": "single perceptron"
+            },
+            {
+              "type": "text",
+              "text": "on the following XOR dataset:"
+            },
+            {
+              "type": "text",
+              "text": "x₁ x₂ XOR Target"
+            },
+            {
+              "type": "text",
+              "text": "0 0 0"
+            },
+            {
+              "type": "text",
+              "text": "0 1 1"
+            },
+            {
+              "type": "text",
+              "text": "1 0 1"
+            },
+            {
+              "type": "text",
+              "text": "1 1 0"
+            },
+            {
+              "type": "text",
+              "text": "The perceptron uses the step function:"
+            },
+            {
+              "type": "text",
+              "text": "Step(z)={1, z≥0"
+            },
+            {
+              "type": "text",
+              "text": "0, z<0 }"
+            },
+            {
+              "type": "text",
+              "text": "Even after further training, the single perceptron cannot correctly classify all four inputs."
+            },
+            {
+              "type": "text",
+              "text": "Which of the following modifications correctly constructs a model that represents XOR?"
+            }
+          ],
+          "options": [
+            "Replace the step activation of the single perceptron with a sigmoid activation. The output is computed as:\nŷ = σ(w₁x₁ + w₂x₂ + b)\nwhere the sigmoid function is:\nσ(z) = 1 / (1 + e⁻ᶻ)\nTrain w₁, w₂, and b using gradient descent, and classify the output as class 1 whenever ŷ ≥ 0.5.",
+            "Keep a single perceptron but increase the number of training epochs and adjust the learning rate during training. The output is computed as:\nz = w₁x₁ + w₂x₂ + b\nŷ = Step(z)\nUpdate the weights and bias repeatedly using the perceptron learning rule until the classification error stops decreasing.",
+            "Use a single perceptron in which the two inputs are added together and compared with a fixed threshold. Compute:\nz = x₁ + x₂ − 1\nand then calculate:\nŷ = Step(z)\nThus, the output becomes class 1 whenever the combined input value reaches or exceeds the selected threshold.",
+            "Introduce two hidden units and compute:\nh₁ = Step(x₁ + x₂ − 0.5)\nh₂ = Step(x₁ + x₂ − 1.5)\nThen combine the outputs of the two hidden units using:\nŷ = Step(h₁ − 2h₂ − 0.5)\nThe hidden units therefore create intermediate representations before producing the final XOR output."
+          ],
+          "official_answer": "D",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "perceptron only creates a straight decision boundary"
+            }
+          ],
+          "worked_supplement": "Worked check (h1, h2, output): (0,0) -> (0,0,0); (0,1) -> (1,0,1); (1,0) -> (1,0,1); (1,1) -> (1,1,0). Thus option D represents all four XOR cases. A sigmoid of a single affine score still gives a linear decision boundary at threshold 0.5."
+        },
+        {
+          "number": 4,
+          "topic": "ReLU forward pass",
+          "xp": 4,
+          "question": [
+            {
+              "type": "image",
+              "path": "assets/6d66b826fb744f49b9325c67058b4fc2.png",
+              "source": "https://d3dyfaf3iutrxo.cloudfront.net/ckeditor_uploads/2026/09/10/6d66b826fb744f49b9325c67058b4fc2.png"
+            },
+            {
+              "type": "text",
+              "text": "For the neural network shown, the hidden neurons and the output neuron uses ReLU activation."
+            },
+            {
+              "type": "text",
+              "text": "For the input:"
+            },
+            {
+              "type": "text",
+              "text": "x = 0.8"
+            },
+            {
+              "type": "text",
+              "text": "what is the final output y of the network?"
+            }
+          ],
+          "options": [
+            "0",
+            "−0.76",
+            "0.76",
+            "0.14"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "a1 = ReLU(0.3 - 0.8) => ReLU(-0.5) => 0,\na2 = ReLU(-1 + 2(0.8)) => ReLU(0.6) => 0.6,\na3 = ReLU(-0.5 + 0.65(0.8)) => ReLU(0.02) => 0.02,\ny = -0.3 + 2(0) - 1(0.6) + 7(0.02) => -0.76\nSince the output layer also uses ReLU: ŷ = ReLU(−0.76) = 0"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "topic": "Adam",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "Which of the following best describes how the Adam optimizer updates the parameters of a neural network?"
+            }
+          ],
+          "options": [
+            "It uses only the current gradient to update the parameters.",
+            "It maintains an exponentially decaying average of past gradients and squared gradients to adapt the learning rate for each parameter.",
+            "It uses only the second moment (squared gradients) and ignores the direction of the gradient.",
+            "It randomly changes the learning rate after every iteration."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Adam (Adaptive Moment Estimation) combines ideas from Momentum and RMSProp:\nIt maintains the first moment (m_t), an exponential moving average of gradients:\nm_t = beta_1 * m_(t-1} + ( 1 - beta_1 ) * g_t \nIt maintains the second moment $v_t$, an exponential moving average of squared gradients:\nv_t = beta_2 * v_{t-1} + ( 1 - beta_2 ) * g_t^2 \nThese are used to adapt the update size for each parameter.\nTherefore, B is correct because Adam uses both the gradient history (momentum) and squared-gradient history (adaptive learning rate)."
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "topic": "Nesterov momentum",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "In Nesterov Accelerated Gradient (NAG), how does evaluating the gradient at a 'look-ahead' position improve optimization over standard Momentum?"
+            }
+          ],
+          "options": [
+            "It completely eliminates the need to compute any gradient operations during training",
+            "It provides a predictive corrective force before making the full update step, reducing overshoot near sharp turns or valleys",
+            "It guarantees that the learning rate increases exponentially on flat surface regions",
+            "It forces mini-batch gradients to remain strictly orthogonal across all consecutive steps"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "By computing the gradient at the predicted future position, NAG acts as a dampening factor that reduces overshoot when approaching steep inclines or minima."
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "topic": "Gradient-descent update",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "What is the primary formula used in standard Gradient Descent to update a parameter vector w with learning rate η and loss function L(w)?"
+            }
+          ],
+          "options": [
+            "w := w + η ∇L(w)",
+            "w := w - η ∇L(w)",
+            "w := w - η / ∇L(w)",
+            "w := η (w - ∇L(w))"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "In gradient descent, parameters are updated by moving in the opposite direction of the gradient: w := w - η ∇L(w)."
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "topic": "Full-batch gradient descent",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "In Full Batch Gradient Descent, how many data points are used per update step and how many update steps occur per epoch?"
+            }
+          ],
+          "options": [
+            "1 data point per update step; N update steps per epoch",
+            "A subset batch B data points per update step; N/B update steps per epoch",
+            "All N data points in the dataset per update step; 1 update step per epoch",
+            "All N data points in the dataset per update step; N update steps per epoch"
+          ],
+          "official_answer": "C",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Full batch gradient descent processes the entire dataset (N data points) to compute a single gradient calculation per update step, resulting in exactly 1 update step per epoch."
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "topic": "Forward pass",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "What is the main purpose of the forward pass?"
+            }
+          ],
+          "options": [
+            "To compute the prediction from the input using the current parameters",
+            "To update the parameters before a prediction is produced",
+            "To propagate gradients from the loss toward the input",
+            "To remove the hidden neuron after each training example"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "The forward pass uses the current weights, biases, and activations to transform the input into a prediction."
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "topic": "Vanishing gradients",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "Why do vanishing gradients commonly occur in networks that use sigmoid activations?"
+            }
+          ],
+          "options": [
+            "The derivative of the sigmoid function becomes very small when the input z is strongly positive or strongly negative. During backpropagation, these small derivatives are multiplied across several layers, causing the gradient to shrink and making earlier layers learn very slowly.",
+            "The sigmoid function forces the loss value to become exactly zero after the forward pass whenever the output is close to 0 or 1. Since the loss is zero, backpropagation cannot produce any gradient for updating the network weights.",
+            "The sigmoid activation automatically reduces the learning rate whenever its output approaches the saturated regions. This eventually makes the effective learning rate equal to zero, so all gradients disappear before they can reach the earlier layers.",
+            "The sigmoid function removes or resets some of the network weights when its output becomes very small. As more weights are removed during training, fewer gradient paths remain available, which eventually causes the gradients to vanish"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "For extreme positive or negative z, sigmoid becomes saturated and its derivative approaches zero. Multiplying these small derivatives during backpropagation causes the gradient reaching earlier layers to vanish."
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "topic": "Forward-pass numerical",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A 1-1-1 network uses h = ReLU(w1x + b1) and y_hat = w2h + b2. If x = 2, w1 = 1.5, b1 = -1, w2 = 2, and b2 = 0.5, what is y_hat?"
+            }
+          ],
+          "options": [
+            "2.5",
+            "4",
+            "4.5",
+            "5.5"
+          ],
+          "official_answer": "C",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "The hidden value is h = ReLU(1.5 × 2 - 1) = ReLU(2) = 2. Therefore, y_hat = 2 × 2 + 0.5 = 4.5."
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "topic": "Backpropagation",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "What is the main purpose of backward propagation?"
+            }
+          ],
+          "options": [
+            "To calculate gradients of the loss with respect to model parameters so the parameters can be updated",
+            "To generate predictions without using the model parameters",
+            "To randomly initialize every weight after each training example",
+            "To reduce the number of examples in the training dataset"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Backward propagation computes how much each parameter contributed to the loss by propagating gradients from the output toward earlier layers. An optimizer then uses these gradients to update the parameters."
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "topic": "Simultaneous backpropagation update",
+          "xp": 6,
+          "question": [
+            {
+              "type": "image",
+              "path": "assets/ea38d3ef6e644d1d96eb6355102bc5f6.png",
+              "source": "https://d3dyfaf3iutrxo.cloudfront.net/ckeditor_uploads/2026/09/01/ea38d3ef6e644d1d96eb6355102bc5f6.png"
+            },
+            {
+              "type": "text",
+              "text": "A 1-1-1 neural network uses:"
+            },
+            {
+              "type": "text",
+              "text": "h = sigmoid(w_1x + b_1)"
+            },
+            {
+              "type": "text",
+              "text": "ŷ = sigmoid(w_2h + b_2)"
+            },
+            {
+              "type": "text",
+              "text": "and the loss function:"
+            },
+            {
+              "type": "text",
+              "text": "L = ½(ŷ − y)^2"
+            },
+            {
+              "type": "text",
+              "text": "Given:"
+            },
+            {
+              "type": "text",
+              "text": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": "w_1 = 0.5"
+            },
+            {
+              "type": "text",
+              "text": "b_1 = −1"
+            },
+            {
+              "type": "text",
+              "text": "w_2 = 2"
+            },
+            {
+              "type": "text",
+              "text": "b_2 = 0"
+            },
+            {
+              "type": "text",
+              "text": "Learning rate: η = 0.1"
+            },
+            {
+              "type": "text",
+              "text": "What are the values of all four parameters w_1, b_1, w_2, and b_2 after one simultaneous gradient-descent update?"
+            }
+          ],
+          "options": [
+            "w1 = 0.49, b1 = -1.01, w2 = 1.99, b2 = -0.01",
+            "w1 = 0.40, b1 = -1.05, w2 = 1.95, b2 = -0.10",
+            "w1 = 0.51, b1 = -0.99, w2 = 2.01, b2 = 0.01",
+            "w1 = 0.49, b1 = -0.99, w2 = 1.99, b2 = 0.01"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "The hidden activation is h = sigmoid(0) = 0.50. The output pre-activation is 1, so y_hat = sigmoid(1) = 0.7311. With squared-error loss, the output delta is (y_hat - y)y_hat(1 - y_hat) = 0.1437. This gives dw2 = 0.0719, db2 = 0.1437, dw1 = 0.1437, and db1 = 0.0719. After the simultaneous update and rounding to two decimals: w1 = 0.49, b1 = -1.01, w2 = 1.99, and b2 = -0.01."
+            }
+          ],
+          "worked_supplement": "Using old parameters throughout: h=0.5, p=0.7310586; delta_out=(p-y)p(1-p)=0.1437348. Gradients: dw2=0.0718674, db2=0.1437348, db1=0.0718674, dw1=0.1437348. New values: w1=0.4856265, b1=-1.0071867, w2=1.9928133, b2=-0.0143735. Rounded to two decimals, these give option A."
+        },
+        {
+          "number": 14,
+          "topic": "Mini-batch gradient descent",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "For a dataset of size N and a mini-batch size B, how many data points are processed per update step and how many weight update steps are executed per epoch in Mini-batch Gradient Descent?"
+            }
+          ],
+          "options": [
+            "N data points per update step; 1 update step per epoch",
+            "B data points per update step; N/B update steps per epoch",
+            "1 data point per update step; N update steps per epoch",
+            "B data points per update step; 1 update step per epoch"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Mini-batch gradient descent evaluates a mini-batch of size B per step, leading to N/B update steps to process the whole epoch."
+            }
+          ],
+          "editorial_note": "N/B assumes that B divides N. If the last partial batch is retained, the general count is ceil(N/B); drop_last=True instead uses floor(N/B)."
+        },
+        {
+          "number": 15,
+          "topic": "Stochastic gradient descent",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "In Stochastic Gradient Descent (SGD), how many data points are evaluated per gradient update step, and how many parameter update steps occur in one full epoch over N dataset samples?"
+            }
+          ],
+          "options": [
+            "N data points per step; 1 update step per epoch",
+            "B data points per step; N/B update steps per epoch",
+            "1 data point per step; N update steps per epoch",
+            "1 data point per step; 1 update step per epoch"
+          ],
+          "official_answer": "C",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Pure SGD selects 1 sample per parameter update step, completing N updates across a dataset of N samples per epoch."
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "topic": "Learning-rate scheduling",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "Why is Learning Rate Scheduling widely employed during neural network training?"
+            }
+          ],
+          "options": [
+            "Learning rate scheduling removes the need to compute gradients after the initial training iterations. Once the model identifies a useful direction in the loss landscape, the scheduler continues updating the weights without repeatedly calculating gradient vectors.",
+            "Learning rate scheduling allows the optimizer to use relatively larger learning rates during the early stages of training for faster progress, and smaller learning rates later so that weight updates become more precise as the model approaches a minimum.",
+            "Learning rate scheduling automatically increases the mini-batch size as training progresses. By processing progressively larger batches, the optimizer obtains more stable gradient estimates and therefore reduces the learning rate at each successive training stage",
+            "Learning rate scheduling gradually changes the mathematical shape of the loss surface from non-convex to convex. As the learning rate decreases, local minima and saddle points disappear, allowing the optimizer to move toward a unique global minimum."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "A higher initial learning rate accelerates exploration/progress, whereas reducing the rate later prevents oscillations around local minima."
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "topic": "MSE and outliers",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "A model is being trained to predict stock returns. The researchers want a loss function that is smooth and easy to optimize using gradient descent. However, this loss function is also very sensitive to outliers, because a single large error can strongly increase the total loss."
+            },
+            {
+              "type": "text",
+              "text": "Which loss function is being described?"
+            }
+          ],
+          "options": [
+            "Mean Absolute Error",
+            "Cross-entropy loss",
+            "Mean Squared Error",
+            "Hinge loss"
+          ],
+          "official_answer": "C",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "MSE's squared term makes it smooth and differentiable everywhere (convenient for optimization), but that same squaring means the penalty grows quadratically with error size — so one large outlier can dominate the total loss and skew the fit far more than several small errors would. This smooth-but-outlier-sensitive trade-off is MSE's defining characteristic."
+            }
+          ]
+        },
+        {
+          "number": 18,
+          "topic": "MAE and outliers",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "A model is being trained on data that contains some outliers. The researchers want a loss function that is less sensitive to large errors because it uses the absolute difference between predicted and actual values."
+            }
+          ],
+          "options": [
+            "Mean Squared Error",
+            "Mean Absolute Error",
+            "Cross-entropy loss",
+            "Hinge loss"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "MAE takes the absolute difference"
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "topic": "Binary cross-entropy",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "Which of the following is the correct formula for Binary Cross-Entropy loss for a single sample, given true label y ∈ {0, 1} and predicted probability p?\n A. L = −[ y·log(p) + (1−y)·log(1−p) ]\n B. L = −[ y·log(p) − (1−y)·log(1−p) ]\n C. L = (y − p)²\n D. L = −[ p·log(y) + (1−p)·log(1−y) ]"
+            }
+          ],
+          "options": [
+            "A is correct.",
+            "B is correct.",
+            "C is correct.",
+            "D is correct."
+          ],
+          "official_answer": "A",
+          "source_explanation": [],
+          "worked_supplement": "Added explanation: for a Bernoulli target, the likelihood is p^y (1-p)^(1-y). Its negative logarithm is -[y log(p) + (1-y) log(1-p)]. When y=1 this becomes -log(p); when y=0 it becomes -log(1-p). This selects formula A. No explanation was supplied in the source review."
+        },
+        {
+          "number": 20,
+          "topic": "Momentum and loss barriers",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "When using a momentum-based optimizer, starting parameter optimization from a point farther from a minimum can sometimes help the optimizer cross shallow local minima or small loss barriers because"
+            }
+          ],
+          "options": [
+            "Starting farther away automatically reduces the learning rate, helping the optimizer avoid getting trapped.",
+            "Momentum can build up over several steps and carry the optimizer across shallow minima or small barriers.",
+            "Starting farther away makes the loss surface more linear and removes nearby local minima.",
+            "Starting farther away causes gradients to become very small, allowing smoother movement across the loss surface."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Starting further up a slope allows momentum to build up significant velocity, giving the optimizer enough kinetic energy to traverse local hills or escape sub-optimal local minima."
+            }
+          ]
+        },
+        {
+          "number": 21,
+          "topic": "MSE gradient",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "For MSE loss, how does the magnitude of the gradient with respect to a prediction ŷ relate to the size of the error (y − ŷ)?"
+            }
+          ],
+          "options": [
+            "The gradient magnitude is constant regardless of error size, similar to MAE",
+            "The gradient magnitude is proportional to the error itself — larger errors produce proportionally larger gradients",
+            "The gradient magnitude is inversely proportional to the error",
+            "The gradient magnitude is proportional to the square root of the error"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "d/dŷ (y − ŷ)² = −2(y − ŷ), so the gradient scales linearly with error size. This is the key practical contrast with MAE, whose gradient magnitude is constant (±1) no matter how large the error is — MSE naturally takes bigger corrective steps on bigger errors."
+            }
+          ]
+        },
+        {
+          "number": 22,
+          "topic": "Robust regression losses",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "A regression model is trained on a dataset that contains a few very large errors. The researchers want a loss function that is less affected by these outliers because it does not square the errors."
+            }
+          ],
+          "options": [
+            "Mean Squared Error (MSE)",
+            "Mean Absolute Error (MAE)",
+            "Cross-Entropy Loss",
+            "Binary Cross-Entropy Loss"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Since MAE uses |error| rather than error²."
+            }
+          ]
+        },
+        {
+          "number": 23,
+          "topic": "AdaGrad",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "Why does the AdaGrad optimization algorithm explicitly store and maintain a cumulative sum of squared past gradients for each parameter?"
+            }
+          ],
+          "options": [
+            "To gradually increase the learning rate for parameters that receive frequent gradient updates.",
+            "To reduce step sizes for frequently updated parameters while keeping larger steps for sparse parameters.",
+            "To prevent the effective learning rate from becoming smaller during long training runs.",
+            "To avoid performing separate element-wise updates for different parameters during optimization."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "AdaGrad scales step sizes inversely proportional to the square root of the sum of all historical squared gradients, automatically adapting rates per parameter."
+            }
+          ]
+        },
+        {
+          "number": 24,
+          "topic": "RMSProp",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "How does RMSProp's use of an exponentially weighted moving average (EWMA) alter AdaGrad's accumulation of squared gradients, and what theoretical limitation of AdaGrad does it address?"
+            }
+          ],
+          "options": [
+            "It gives more weight to recent gradients, causing step sizes to increase and helping the optimizer move faster.",
+            "It gives more weight to recent squared gradients, preventing the accumulated denominator from growing indefinitely and shrinking learning rates excessively.",
+            "It gives more weight to recent gradients, replacing adaptive scaling with momentum-based updates across all parameters.",
+            "It gives more weight to recent gradients, making all parameter-specific learning rates gradually become equal during training."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "AdaGrad's sum of squared gradients grows infinitely, driving effective learning rates to zero. RMSProp uses EWMA to discount old gradients, maintaining steady learning rates throughout deep network training."
+            }
+          ],
+          "editorial_note": "AdaGrad accumulates nonnegative squared gradients, so its denominator never decreases; it need not grow without bound if gradients become zero or their squared sum converges. RMSProp discounts older values rather than guaranteeing a constant effective learning rate."
+        },
+        {
+          "number": 25,
+          "topic": "Activation ranges",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "Match each activation function to its correct output range. For each of the following functions, identify the range of values its output can take: Linear, Sigmoid, Tanh, and ReLU. Which option lists all four ranges correctly?"
+            }
+          ],
+          "options": [
+            "Linear (-∞, ∞), Sigmoid (0, 1), Tanh (-1, 1), ReLU [0, ∞)",
+            "Linear [0, ∞), Sigmoid (-1, 1), Tanh (0, 1), ReLU (-∞, ∞)",
+            "Linear (-∞, ∞), Sigmoid (-1, 1), Tanh (0, 1), ReLU [0, ∞)",
+            "Linear (0, 1), Sigmoid (0, 1), Tanh (-1, 1), ReLU (0, ∞)"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Linear is unbounded, so its output spans (-∞, ∞). Sigmoid squashes any input to (0, 1), while Tanh maps to the zero-centered range (-1, 1) — these two are swapped in option C. ReLU outputs max(0, x), giving [0, ∞) with 0 included, not the open interval (0, ∞) shown in option D."
+            }
+          ]
+        },
+        {
+          "number": 26,
+          "topic": "Tanh versus sigmoid",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "You're comparing tanh and sigmoid on zero-mean, standardized inputs. Both are monotonic S-curves. What's the practical reason tanh often trains faster in hidden layers?"
+            }
+          ],
+          "options": [
+            "tanh has a larger maximum gradient than sigmoid and also produces zero-centered activations. Its derivative can reach 1.0, whereas the maximum sigmoid derivative is 0.25, so gradient signals can be stronger and weight updates are often better balanced around zero.",
+            "tanh produces only non-negative activations, similar to ReLU, which prevents negative intermediate values from propagating through the network. This allows the optimizer to update weights more consistently and therefore usually speeds up convergence.",
+            "tanh completely avoids the vanishing-gradient problem because its derivative remains close to 1 for all possible input values. As a result, gradients can propagate through many hidden layers without becoming significantly smaller during backpropagation.",
+            "tanh directly converts hidden-layer activations into probability-like values between 0 and 1. Because these values can be interpreted as confidence scores, the loss function receives better-scaled inputs and therefore converges more rapidly during training."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Correct answer: A"
+            },
+            {
+              "type": "text",
+              "text": "Sigmoid outputs are always positive, so gradients during backprop all share the \n same sign — causing zig-zag updates. tanh is zero-centered, avoiding \n this, and has a steeper max gradient (1.0 vs 0.25), speeding up early training. \n It still saturates at the extremes though, so it doesn't eliminate vanishing \n gradients entirely — just delays it (which is why C is wrong)."
+            }
+          ],
+          "editorial_note": "Positive sigmoid activations can give same-sign contributions to the incoming weights of one neuron for a given upstream error. This does not imply that every parameter gradient across the network has the same sign."
+        },
+        {
+          "number": 27,
+          "topic": "Activation misconceptions",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "Consider the following statements about activation functions:\n(1) Stacking layers that all use a linear activation f(z) = z collapses to a single linear layer, no matter how many layers you add.\n(2) Both sigmoid and tanh saturate (flatten) at large |z|, which can cause the vanishing-gradient problem.\n(3) ReLU is zero-centered, so its outputs are balanced around 0.\n(4) A \"dying ReLU\" neuron outputs 0 for some inputs and has zero gradient there, so it stops learning.\n(5) Softmax outputs are always positive and sum to exactly 1, which is why it is used at the output layer for multi-class classification.\n(6) Sigmoid outputs can be negative for large negative z.\nWhich of the above statements are incorrect?"
+            }
+          ],
+          "options": [
+            "(1) and (4) only",
+            "(3) and (6) only",
+            "(3), (5) and (6) only",
+            "(2) and (3) only"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "The incorrect statements are (3) and (6). (3) is wrong because ReLU is not zero-centered — its range is [0, ∞), so its outputs are always non-negative; zero-centering is a property of tanh. (6) is wrong because sigmoid's range is (0, 1), so its output is always strictly positive and never negative. All other statements are correct: stacked linear layers collapse into one linear map (1); sigmoid and tanh saturate at large |z| and can cause vanishing gradients (2); a \"dying ReLU\" that always outputs 0 has zero gradient and stops learning (4); and softmax outputs are positive and sum to 1 (5)."
+            }
+          ],
+          "editorial_note": "Source wording issue: statement (4) says zero output for SOME inputs makes a ReLU dead. Ordinary ReLUs are inactive for some inputs and can still learn from others. A persistently dead ReLU is inactive across the relevant training data. Read literally, (4) is also incorrect, so none of the offered options exactly lists all incorrect statements. B is the official key under the intended interpretation."
+        },
+        {
+          "number": 28,
+          "topic": "Activation curves and limits",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "Consider the following statements about activation functions used in neural networks:"
+            },
+            {
+              "type": "text",
+              "text": "(1) If you sketch tanh(x), the curve is an S-shape squeezed between -1 and 1 and is symmetric about the origin — this zero-centering is why tanh is often preferred over sigmoid in hidden layers."
+            },
+            {
+              "type": "text",
+              "text": "(2) Picture the sigmoid curve flattening out as x → ∞: it gets closer and closer to 1 but never actually touches it. Because of this, a sigmoid output unit is capable of predicting an exact probability of 1.0 for inputs that are large enough."
+            },
+            {
+              "type": "text",
+              "text": "(3) Somewhat surprisingly, if you use softmax with exactly two output units, the probability it assigns to class 1 turns out to be mathematically identical to what a single sigmoid unit would output — so the two setups are just different implementations of the same idea."
+            },
+            {
+              "type": "text",
+              "text": "(4) In case of ReLU graph : for x ≥ 0 it's the straight line y = x, so the slope (gradient) of ReLU at any positive input is always exactly 1, no matter how large that input gets — unlike sigmoid or tanh, whose gradients shrink toward 0 as inputs grow large in magnitude."
+            },
+            {
+              "type": "text",
+              "text": "(5) The Leaky ReLU graph is almost identical to plain ReLU, except the \"flat\" part for x < 0 isn't actually flat — it's tilted very slightly downward, letting a small gradient trickle through even for negative inputs."
+            },
+            {
+              "type": "text",
+              "text": "(6) If a network's hidden layers use only linear activations (no ReLU, tanh, or sigmoid anywhere in between), then stacking 10 hidden layers together is mathematically no more powerful than using just a single hidden layer — the whole deep stack collapses into one equivalent linear transformation."
+            },
+            {
+              "type": "text",
+              "text": "Which of the above statements are incorrect?"
+            }
+          ],
+          "options": [
+            "(2) and (4) only",
+            "(1) and (3) only",
+            "(2) only",
+            "(3) and (6) only"
+          ],
+          "official_answer": "C",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Statement (2) contradicts itself. It correctly starts by saying the sigmoid curve \"never actually touches\" 1 as x → ∞ — that part is true, sigmoid's output range is the open interval (0, 1), excluding both endpoints. But then it claims a sigmoid unit can output an exact 1.0 for large enough inputs — which directly contradicts what was just said. No finite input ever makes sigmoid(x) equal exactly 1; it only gets arbitrarily close."
+            },
+            {
+              "type": "text",
+              "text": "The rest are all correct, even though some sound like they should be traps:"
+            },
+            {
+              "type": "text",
+              "text": "(1) True. tanh really is a rescaled, zero-centered version of sigmoid (tanh(x) = 2·sigmoid(2x) - 1), and that zero-centering helps gradients flow more symmetrically during training, which is why it's often favored in hidden layers."
+            },
+            {
+              "type": "text",
+              "text": "(3) True. Two-class softmax reduces algebraically to the same function as a single sigmoid unit — the extra output unit is redundant, since the two class probabilities must sum to 1 either way."
+            },
+            {
+              "type": "text",
+              "text": "(4) True. For x ≥ 0, ReLU(x) = x, so its gradient is a constant 1 with no saturation — unlike sigmoid/tanh, whose gradients shrink toward 0 for large |x|. This is one of the real reasons ReLU helps against vanishing gradients on the positive side."
+            },
+            {
+              "type": "text",
+              "text": "(5) True. Leaky ReLU replaces the flat 0 region of ReLU for x < 0 with a small nonzero slope (e.g. 0.01x), so gradient can still flow even when the input is negative."
+            },
+            {
+              "type": "text",
+              "text": "(6) True. A composition of linear functions is itself linear, so stacking any number of purely linear layers collapses mathematically into a single linear transformation — depth adds no extra representational power without a nonlinear activation somewhere in between."
+            }
+          ],
+          "editorial_note": "For finite real inputs, sigmoid lies strictly between 0 and 1; floating-point implementations can round to an endpoint. Two-class softmax equals sigmoid(z1 - z2), not sigmoid(z1) in general. Leaky ReLU has a small POSITIVE slope alpha for negative inputs; its values are below zero there, rather than its derivative being negative. ReLU is not differentiable at zero."
+        },
+        {
+          "number": 29,
+          "topic": "Dying ReLU",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "A neural network with ReLU hidden layers is trained with a fairly high learning rate. Partway through training, a large fraction of neurons output 0 for every input in the batch and stop updating entirely. Which change to the hidden-layer activation most directly mitigates this failure while keeping most of ReLU's benefits?"
+            }
+          ],
+          "options": [
+            "Replace ReLU with sigmoid in every hidden layer",
+            "Replace ReLU with Leaky ReLU",
+            "Replace ReLU with softmax in every hidden layer",
+            "Replace ReLU with a linear activation (no non-linearity)"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "This is the \"dying ReLU\" problem: ReLU outputs 0 and has zero gradient for all negative inputs, so a neuron pushed into the negative region for every sample gets no gradient and never recovers. Leaky ReLU (and variants like PReLU/ELU) give a small non-zero slope for negative inputs, so those units keep receiving gradient and can recover — while retaining ReLU's non-saturating behavior for positive inputs. Reverting to sigmoid (A) reintroduces saturation and vanishing gradients; softmax (C) is an output-layer function that normalizes across units and is not used as a hidden-layer activation; and a linear activation (D) removes all non-linearity, collapsing the network's expressive power."
+            }
+          ]
+        },
+        {
+          "number": 30,
+          "topic": "Forward propagation",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "Which of the following best describes what happens to the input data during forward propagation in a neural network?"
+            }
+          ],
+          "options": [
+            "It is converted directly into gradients",
+            "It flows layer by layer to compute the final prediction",
+            "It is used only to update the bias values",
+            "It flows backward from the output layer to the input layer"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "In forward propagation, input data moves from the input layer → hidden layers → output layer. Each layer performs a weighted sum, applies an activation function, and passes its output to the next layer until the final prediction is obtained."
+            }
+          ]
+        }
+      ],
+      "question_count": 30,
+      "raw_total_xp": 100
+    },
+    {
+      "title": "DL | Mid-Semester | Quiz | 2024 Batch",
+      "date": "14 October 2026",
+      "id": "6lnqk2779iqg",
+      "filename": "Mid_Sem_2026_Quiz_Solutions",
+      "key": "midsemester",
+      "source_url": "https://my.newtonschool.co/course/p2ldwy3iv8m9/assessment/6lnqk2779iqg",
+      "questions": [
+        {
+          "number": 1,
+          "topic": "Chain rule",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "Backpropagation computes the gradient of the loss with respect to a weight in an early layer primarily by repeatedly applying which calculus rule along the path from the output to that weight?"
+            }
+          ],
+          "options": [
+            "The product rule applied only at the output layer",
+            "The chain rule",
+            "Bayes’ rule applied to hidden-layer activations",
+            "The quotient rule applied to every weight"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Backpropagation applies the chain rule through the computational graph. Local derivatives are combined to obtain each parameter’s effect on the loss. The product and quotient rules alone do not describe this propagation, and Bayes’ rule concerns probabilities."
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "topic": "Learning-rate instability",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "A model is trained with a learning rate that is far too large for the loss surface. What is the most likely observed behavior?"
+            }
+          ],
+          "options": [
+            "The loss decreases very slowly but steadily",
+            "The loss decreases smoothly and reaches the minimum faster than usual",
+            "The loss oscillates or diverges instead of decreasing steadily",
+            "The loss stays exactly constant throughout training"
+          ],
+          "official_answer": "C",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "An excessively large learning rate causes each update to overshoot the minimum, producing oscillation or outright divergence rather than steady, smooth convergence. Slow steady decrease describes a rate that is too small, not too large, and a constant loss would mean no learning is happening at all."
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "topic": "SGD gradient variance",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "During training, Stochastic Gradient Descent (SGD) may continue to move back and forth around a region of low loss instead of following a smooth path directly toward the minimum. Which explanation best accounts for this behavior?"
+            }
+          ],
+          "options": [
+            "Each parameter update is based on the gradient from an individual training example, so the update direction can differ from the gradient of the complete dataset.",
+            "Each parameter update uses an unbiased estimate of the full-dataset gradient, so successive updates are expected to follow nearly identical directions.",
+            "SGD repeatedly evaluates the complete training set before updating the parameters, but random initialization causes fluctuations near the minimum.",
+            "SGD produces different parameter updates mainly because the objective function itself changes whenever a different training example is selected."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "In SGD, each update is computed from a single training example. Although such gradients can provide useful estimates of the overall direction, individual examples may suggest noticeably different directions. This introduces gradient variance, producing a noisy optimization trajectory and possible oscillations near a minimum."
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "topic": "Batch size and update counts",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A neural network is trained on 8,000 samples for 30 epochs using mini-batch SGD. The batch size is reduced from 400 to 40, while the learning rate, optimizer, dataset, and number of epochs remain unchanged. Assume every mini-batch causes one parameter update and that batches are sampled independently."
+            }
+          ],
+          "options": [
+            "The model performs 10× more parameter updates over training, while each update is based on a gradient estimate with generally higher variance.",
+            "The model performs the same total number of updates, but the gradients become noisier because fewer samples contribute to each estimate.",
+            "The model performs 10× more updates per epoch, but averaging gradients over more updates makes each individual gradient estimate less variable.",
+            "The model performs 10× fewer updates per epoch, while the reduced batch size increases stochasticity and therefore gradient variance."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Reasoning:\nWith batch size 400:\n$8000/400 = 20 \\text{ updates/epoch}$\nWith batch size 40:\n$8000/40 = 200 \\text{ updates/epoch}$\nSo the number of updates rises from $20\\times30=600$ to $200\\times30=6000$, i.e. 10× more updates.\nBecause each gradient estimate now uses only 40 samples instead of 400, it generally has higher sampling variance, so the gradient is noisier.\nThis is harder because students must apply both update-count calculation and gradient-variance reasoning, while avoiding the tempting misconception that more updates automatically make each gradient estimate less noisy."
+            }
+          ],
+          "worked_supplement": "Worked count: batch 400 gives 8000/400=20 updates per epoch, or 600 in 30 epochs. Batch 40 gives 200 per epoch, or 6000 total. For independent mean-gradient estimates at the same weights, variance scales approximately as 1/batch_size, so the smaller batch has roughly 10 times the variance."
+        },
+        {
+          "number": 5,
+          "topic": "Early stopping",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "What is the primary purpose of early stopping during neural network training?"
+            }
+          ],
+          "options": [
+            "To halt training once a monitored validation metric stops improving, reducing overfitting",
+            "To halt training once the training loss reaches exactly zero",
+            "To halt training after a fixed number of epochs regardless of performance",
+            "To halt training the first time the learning rate is reduced"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Early stopping tracks a validation metric and halts training -- usually restoring the best-seen checkpoint -- once that metric stops improving, which helps prevent the model from continuing to fit noise in the training data at the expense of generalization. It is not tied to reaching zero training loss, a fixed epoch count, or a learning-rate event."
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "topic": "XOR and nonlinear hidden layers",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A network uses several linear layers but no nonlinear activation. It receives only the two original binary inputs and must classify all four XOR cases using a threshold on one output. Training has converged but classification remains imperfect. Which change directly removes the representational limitation?"
+            }
+          ],
+          "options": [
+            "Add a hidden ReLU layer of sufficient width",
+            "Add wider linear layers while keeping all activations linear",
+            "Use smaller learning-rate steps while keeping the same model",
+            "Run additional epochs while keeping the same linear layers"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "A composition of linear layers is still linear. Thresholding its scalar output creates a linear decision boundary, which cannot separate XOR. A sufficiently wide nonlinear hidden layer can represent XOR. Width or depth alone without nonlinearities does not change the linear function class; changing optimization settings does not remove this representational limitation."
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "topic": "Overfitting",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "A model achieves 99% accuracy on training data but only 62% on the test set. Which phenomenon does this most likely indicate?"
+            }
+          ],
+          "options": [
+            "Underfitting",
+            "Overfitting",
+            "Data leakage in the test set",
+            "Vanishing gradients"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "A large train-test gap (99% vs 62%) is the classic signature of overfitting: the model has memorized training-specific patterns/noise instead of learning generalizable features. Underfitting would show poor performance on both sets."
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "topic": "Bias and variance",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "Question: Two classification models are evaluated across multiple training samples using a confusion matrix and metrics such as precision, recall, and classification error. Model A exhibits consistently similar error patterns across different training samples but maintains a relatively high average error rate. Model B achieves a lower average error rate, but its precision and recall fluctuate substantially across different training samples. Which statement most accurately characterizes the bias–variance properties of these models?"
+            }
+          ],
+          "options": [
+            "Model A has high variance, Model B has high bias",
+            "Model A has high bias, Model B has high variance",
+            "Both suffer equally from bias and variance",
+            "Model A is overfitting, Model B is underfitting"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Consistent error across samples but high on average = systematic error = high bias. Error that fluctuates a lot with the sample = sensitivity to training data = high variance. This matches Model A -> high bias, Model B -> high variance."
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "topic": "Double descent",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "Test error vs. model complexity first decreases, then increases near the interpolation threshold, then decreases again with further complexity. This pattern is best described as:"
+            }
+          ],
+          "options": [
+            "The classical bias-variance tradeoff",
+            "Double descent",
+            "Gradient explosion",
+            "Early stopping behavior"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "This dip-spike-dip shape is precisely what distinguishes double descent from the classical single U-shaped bias-variance curve."
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "topic": "Dropout",
+          "xp": 2,
+          "question": [
+            {
+              "type": "text",
+              "text": "What does applying dropout during training involve?"
+            }
+          ],
+          "options": [
+            "Randomly deactivating a subset of neurons on each training pass",
+            "Permanently removing a fraction of the weights",
+            "Reducing the learning rate at fixed intervals",
+            "Removing outlier data points before training"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Dropout works by randomly zeroing out a fraction of neurons/activations on each forward pass during training, forcing the network not to rely on any single path."
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "topic": "L2 numerical update",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A neural network uses L2 regularization, where the loss function is:"
+            },
+            {
+              "type": "text",
+              "text": "J(w) = J_data(w) + λ Σw²"
+            },
+            {
+              "type": "text",
+              "text": "For a particular weight, w = 2.0, the gradient from the data-loss term is −0.6. If the learning rate is 0.1 and the L2 regularization coefficient λ = 0.05, what will be the value of this weight after one gradient-descent update?"
+            }
+          ],
+          "options": [
+            "2.04",
+            "2.05",
+            "1.96",
+            "1.94"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "egularized gradient = -0.6 + 2(λ)(w) = -0.6 + 2(0.05)(2) = -0.4\nUpdated weight = w - η(gradient) = 2 - 0.1(-0.4) = 2.04\nTherefore, the updated weight is 2.04."
+            }
+          ],
+          "worked_supplement": "Worked update: dJ/dw = -0.6 + 2(0.05)(2) = -0.4. Therefore w_new = 2 - 0.1(-0.4) = 2.04. The factor 2 follows from the stated lambda * sum(w^2) convention."
+        },
+        {
+          "number": 12,
+          "topic": "L1 numerical update",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A neural network is trained using L1 regularization with a learning rate of 0.1 and regularization strength λ = 0.05. Consider two weights:"
+            },
+            {
+              "type": "text",
+              "text": "w₁ = 1.5, with data-loss gradient = −0.4"
+            },
+            {
+              "type": "text",
+              "text": "w₂ = −0.8, with data-loss gradient = +0.3"
+            },
+            {
+              "type": "text",
+              "text": "For L1 regularization, the regularization term contributes +λ for a positive weight and −λ for a negative weight during the update."
+            },
+            {
+              "type": "text",
+              "text": "After one gradient-descent step, which pair of updated weights is correct?"
+            }
+          ],
+          "options": [
+            "w₁ = 1.535, w₂ = −0.825",
+            "w₁ = 1.545, w₂ = −0.835",
+            "w₁ = 1.535, w₂ = −0.835",
+            "w₁ = 1.545, w₂ = −0.825"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Reasoning:\nFor w₁, the effective update uses:\n−0.4 + 0.05 = −0.35\nTherefore:\nw₁ = 1.5 − 0.1(−0.35) = 1.535\nFor w₂, because the weight is negative:\n0.3 − 0.05 = 0.25\nTherefore:\nw₂ = −0.8 − 0.1(0.25) = −0.825\nHence, the correct pair is:\nA. w₁ = 1.535, w₂ = −0.825"
+            }
+          ],
+          "worked_supplement": "Worked update: g1=-0.4+0.05=-0.35; w1_new=1.5-0.1(-0.35)=1.535. g2=0.3-0.05=0.25; w2_new=-0.8-0.1(0.25)=-0.825."
+        },
+        {
+          "number": 13,
+          "topic": "BatchNorm at inference",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "During normal inference, which statistics does Batch Normalization typically use?"
+            }
+          ],
+          "options": [
+            "Mean and variance calculated from each prediction batch",
+            "Running mean and variance collected during model training",
+            "Fixed mean and variance selected before model training",
+            "Mean and variance calculated from the final model output"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "During normal inference, Batch Normalization typically uses running estimates of the mean and variance collected during training."
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "topic": "Adam moments",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "Two parameters in a neural network experience different gradient histories during training. Parameter w1 consistently receives gradients with large magnitudes, while parameter w2 receives smaller and more variable gradients. Adam keeps moving averages of both the gradients and squared gradients separately for each parameter."
+            }
+          ],
+          "options": [
+            "Adam uses the average gradient to retain directional information and the squared-gradient average to scale each parameter’s effective update size.",
+            "Adam uses the average gradient to control update magnitude and the squared-gradient average to determine each parameter’s preferred update direction.",
+            "Adam uses the average gradient to combine parameter histories and the squared-gradient average to enforce nearly identical updates across parameters",
+            "Adam uses the average gradient mainly for recent-step information and the squared-gradient average to decide whether momentum should influence the update"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Adam keeps two running statistics for each parameter. The average gradient captures the general direction in which the parameter has been moving, similar to momentum. The average of squared gradients reflects how large the recent gradients have been and is used to scale the step size for that specific parameter."
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "topic": "Symmetric initialization",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A multilayer neural network is initialized such that every neuron within a hidden layer has the same non-zero weight values and the same bias. The training data contain diverse input patterns, and the optimizer updates parameters normally."
+            },
+            {
+              "type": "text",
+              "text": "Which statement best explains why this initialization can still prevent the hidden neurons from learning diverse features?"
+            }
+          ],
+          "options": [
+            "Neurons with identical initial parameters process the same inputs similarly and receive matching gradient updates, so their parameters remain synchronized during training.",
+            "Neurons with identical initial parameters process different samples independently, but the optimizer gradually forces their parameters toward a common solution",
+            "Neurons with identical initial parameters initially behave similarly, but differences in training samples are sufficient to make their gradient updates become independent.",
+            "Neurons with identical initial parameters receive similar activations, but nonlinear activation functions automatically create enough variation to break the symmetry"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "If neurons in the same layer begin with identical weights and biases, they compute the same transformation of the input. During backpropagation, they also receive the same gradient information, so their parameters are updated in the same way.\nTherefore, the neurons remain symmetric and learn essentially the same feature instead of different features. This is why random initialization is generally used to break symmetry."
+            }
+          ],
+          "editorial_note": "The symmetry argument assumes identical relevant incoming and outgoing pathways and matching gradient updates. Identical incoming weights alone need not remain identical if downstream weights or other symmetry-breaking effects differ."
+        },
+        {
+          "number": 16,
+          "topic": "Random initialization",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "Why are different neurons normally initialized with different random weights?"
+            }
+          ],
+          "options": [
+            "To make all neurons begin with identical output values",
+            "To remove the need for nonlinear activation functions",
+            "To guarantee the initial training loss is zero",
+            "To let different neurons learn different feature representations"
+          ],
+          "official_answer": "D",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Different random weights break symmetry, allowing different neurons to learn different feature representations."
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "topic": "He initialization",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "Why does He initialization use a larger weight variance than Xavier initialization for ReLU layers?"
+            }
+          ],
+          "options": [
+            "ReLU doubles the magnitude of every positive activation value.",
+            "ReLU discards negative activations, which reduces signal variance.",
+            "ReLU requires positive biases to maintain nonzero gradients.",
+            "ReLU normalizes each activation using the batch variance."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "ReLU sets negative pre-activations to zero, causing some signal loss. He initialization uses a larger variance to compensate for this effect."
+            }
+          ],
+          "editorial_note": "The usual He variance is 2/fan_in. Comparing it with Xavier depends on fan_in and fan_out; for equal-width layers Xavier variance is 1/fan_in. ReLU roughly halves the second moment under a symmetric pre-activation distribution; its nonzero mean means variance and second moment should not be conflated."
+        },
+        {
+          "number": 18,
+          "topic": "Xavier initialization",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "In a deep neural network using tanh activations, Xavier initialization chooses the initial weight scale based on the number of inputs and outputs of a layer. Which statement best explains the purpose of this choice?"
+            }
+          ],
+          "options": [
+            "It helps keep the variance of activations and gradients reasonably stable across layers, reducing the risk of vanishing or exploding signals.",
+            "It forces all neurons in a layer to begin with nearly identical outputs, reducing random fluctuations during the first few training steps.",
+            "It increases the magnitude of weights in deeper layers so that weak gradients can be amplified as they move backward through the network",
+            "It ensures that each layer receives zero-mean activations regardless of the input distribution, removing the need for normalization methods."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Xavier initialization selects the weight variance so that the scale of signals is not drastically amplified or reduced as they pass through successive layers. This helps both forward activations and backward gradients remain in a useful range, especially with activations such as tanh or sigmoid-like functions.\nBloom’s Level: Understand — the student must explain the purpose of Xavier initialization rather than calculate the initialization values."
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "topic": "Sobel polarity and ReLU",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "Consider a single-channel grayscale image I containing a sharp horizontal boundary where the top half of the image consists of bright pixels (value = 200) and the bottom half consists of dark pixels (value = 20)."
+            },
+            {
+              "type": "text",
+              "text": "A 2D convolutional layer applies the following 3×3 kernel K to this image (using standard 2D cross-correlation without flipping, stride = 1, bias = 0):"
+            },
+            {
+              "type": "text",
+              "text": "K ="
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "1",
+                  "2",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "-1",
+                  "-2",
+                  "-1"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Immediately following this convolution, the resulting feature map is passed through a ReLU activation function: ReLU(z) = max(0, z)."
+            },
+            {
+              "type": "text",
+              "text": "An engineer analyzes the activation output at pixels directly along the horizontal edge boundary. Which of the following best describes the output behavior of the feature map, and what underlying property of the filter/activation interaction causes it?"
+            }
+          ],
+          "options": [
+            "The ReLU feature map produces strong positive activation values along the horizontal boundary when transitioning from top (bright) to bottom (dark), but outputs exactly zero when transitioning from top (dark) to bottom (bright) due to filter polarity.",
+            "The filter acts as a vertical edge detector (Gx), so it outputs zero along the horizontal boundary regardless of brightness direction before or after ReLU. So it should be used in early layers of the network to detect high level features before we pass the feature maps to the next layer.",
+            "The filter output produces identical non-zero activation magnitudes for both top-to-bottom bright-to-dark and dark-to-bright transitions, as ReLU preserves absolute magnitude differences.",
+            "The filter smoothing row [1, 2, 1] cancels out the gradient computation along the boundary, producing zero activation across the entire output feature map."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Because the filter gives a positive sign for top-to-bottom bright-to-dark transitions and a negative sign for dark-to-bright transitions, the ReLU function clips the negative output to zero. As a result, the feature map fires strongly for one edge direction but completely ignores the opposite direction."
+            }
+          ],
+          "worked_supplement": "Numerical check: a boundary patch with top row 200 and bottom row 20 gives (1+2+1)(200) - (1+2+1)(20) = 720. Reversing the contrast gives -720, which ReLU maps to zero. Uniform regions give zero before ReLU."
+        },
+        {
+          "number": 20,
+          "topic": "Convolution parameter count",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "The stride of a convolutional layer is changed from 1 to 2 while the kernel size and channel counts stay the same. What happens to the number of learnable parameters?"
+            }
+          ],
+          "options": [
+            "It stays the same",
+            "It halves",
+            "It doubles",
+            "It drops to a quarter"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "The number of parameters (kernel weights and biases) depends only on the kernel size and channel counts. Stride changes how many positions the same weights are applied at, which affects the output size, not the parameter count."
+            }
+          ]
+        },
+        {
+          "number": 21,
+          "topic": "Valid padding",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "In a convolution, what does “valid” padding mean?"
+            }
+          ],
+          "options": [
+            "No padding; only fully-fitting kernel positions are kept",
+            "Padding is chosen so the output size equals the input size",
+            "Padding is added only on the right and bottom edges",
+            "The input is mirrored at its edges before convolving"
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "A “valid” convolution uses no padding and keeps only the positions where the whole kernel lies inside the input, so the output is smaller than the input. The second option describes “same” padding, and the last describes reflection padding."
+            }
+          ]
+        },
+        {
+          "number": 22,
+          "topic": "Feature-map interpretation",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A CNN applies the same learned filter across an entire image. In the resulting feature map, locations P and Q have activation values of 8.2 and 0.4, respectively. Assume the same activation function and no normalization is applied between the convolution and the feature map.A researcher makes four interpretations of these observations. Which interpretation is the most technically justified?"
+            }
+          ],
+          "options": [
+            "The image region corresponding to P matches the pattern represented by the filter more strongly than the region corresponding to Q.",
+            "The image region corresponding to P necessarily contains greater pixel intensity than the region corresponding to Q.",
+            "The image region corresponding to P contains more visual information because its feature-map value is numerically larger.",
+            "The image region corresponding to P contributes more strongly to every later CNN layer because its activation value is larger."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "A feature-map value indicates how strongly the local input region responds to the particular learned filter. Therefore, the larger activation at P provides evidence that the local pattern around P matches the feature detected by that filter more strongly."
+            }
+          ]
+        },
+        {
+          "number": 23,
+          "topic": "Pooling and fine detail",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "You are analyzing a Convolutional Neural Network (CNN) trained to detect subtle, low-contrast structural cracks in industrial machinery images. During testing, you notice that while the model correctly localizes the region of interest, it frequently fails to detect fine line boundaries, causing the bounding boxes to collapse or miss the precise edges of the crack. \nAssuming the input resolution and convolutional layer stride remain fixed, which of the following modifications to the pooling strategy is most likely to resolve this issue, and why?"
+            }
+          ],
+          "options": [
+            "Replace Max Pooling with Average Pooling, because Average Pooling preserves extreme feature values (brightest/darkest pixels) that define sharp edges.",
+            "Replace Max Pooling with Average Pooling, because Average Pooling retains background texture information and smoothes features, preventing the loss of continuous fine-grained edge structures.",
+            "Increase the stride of the Max Pooling layer, because a higher stride reduces spatial dimensions more aggressively and highlights high-frequency details.",
+            "Retain Max Pooling but increase the pool size (e.g., from 2x2 to 4x4), because larger receptive fields capture global context better, which helps refine small edge details."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Average Pooling computes the mean of the feature map region, preserving background texture and smoother gradient transitions, which helps retain continuous fine-line structures.\nMax Pooling selects only the maximum activation value within a window, discarding all other spatial and context information. For very fine or subtle features (like faint cracks), Max Pooling can lead to spatial information loss or noise sensitivity, making boundary edges jagged or discontinuous."
+            }
+          ],
+          "editorial_note": "The official best choice is B among these options, but it is a task-dependent proposal, not a guarantee. Average pooling can attenuate faint thin features, and max pooling can retain strong edge responses. Both downsample and discard spatial detail; validate the pooling choice on held-out crack images. Increasing stride or pool size usually loses still more fine spatial detail."
+        },
+        {
+          "number": 24,
+          "topic": "Receptive fields",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A CNN contains several stacked convolutional layers with 3 × 3 kernels and stride 1. A neuron in an early layer responds to a small local edge, while a neuron in a deeper layer responds to a larger structure such as part of an object."
+            }
+          ],
+          "options": [
+            "The deeper neuron depends indirectly on a larger region of the original image because successive convolutional layers expand its effective receptive field.",
+            "The deeper neuron receives a larger kernel automatically because kernel size increases as information passes through successive convolutional layers.",
+            "The deeper neuron observes the entire image because stacking convolutional layers removes the locality imposed by the earlier convolution operations.",
+            "The deeper neuron responds to larger structures mainly because deeper layers contain more filters, even though each neuron sees the same input region as earlier layers."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Each convolutional neuron initially sees only a local region. But when convolutional layers are stacked, a neuron in a deeper layer depends on several neurons from the previous layer, and each of those already depends on a local region of the original image. Therefore, the effective receptive field grows with depth."
+            }
+          ],
+          "editorial_note": "Stacking layers expands the theoretical receptive field; the effective influence within that field can be nonuniform and smaller. For L stride-one 3x3 layers without dilation, the theoretical field is (1 + 2L) by (1 + 2L)."
+        },
+        {
+          "number": 25,
+          "topic": "Pooling and shift equivariance",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A convolutional stack is equivariant to interior shifts until a 2×2 max-pool with stride 2. Moving a small pattern one pixel changes the final score. Which analysis best explains the change?"
+            }
+          ],
+          "options": [
+            "Shared kernels relearn filters separately at every shifted location.",
+            "Stride-two pooling samples a different phase after a one-pixel shift.",
+            "The max operator averages every feature map across all positions.",
+            "Horizontal translation changes the learned convolution weights at test time."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Stride-two pooling downsamples on a fixed spatial grid. A one-pixel translation changes alignment with that grid, so the pooled representation need not be a translated copy."
+            }
+          ]
+        },
+        {
+          "number": 26,
+          "topic": "Adaptive pooling and pretrained heads",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "A pretrained VGG-style model has a fixed fully connected head sized for a 7×7 feature grid. Inputs must remain 160×160, and the learned head weights must be reused. Which modification makes tensor dimensions compatible?"
+            }
+          ],
+          "options": [
+            "Apply global average pooling to 1×1 and keep the original dense matrix.",
+            "Resize the feature map to 14×14 before the original dense matrix.",
+            "Add a 3×3 convolution before flattening, then keep the same dense matrix.",
+            "Adaptively pool the feature map to 7×7 before the unchanged dense head."
+          ],
+          "official_answer": "D",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "The original dense head expects a flattened feature vector from a 7×7 grid. Adaptive pooling can provide that spatial size while retaining the pretrained dense weights; it does not guarantee unchanged accuracy."
+            }
+          ]
+        },
+        {
+          "number": 27,
+          "topic": "Gradient shattering: contradictory prompt",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "An experiment cannot change depth, width, data, or add skip paths. Which intervention/change most directly targets gradient shattering as proposed for deep plain networks?"
+            }
+          ],
+          "options": [
+            "Add an additive identity bypass around transformation blocks so gradient covariance remains well-conditioned at extreme depths.",
+            "Expand minibatch sample size across training iterations so gradient direction variance remains stable across deep layers.",
+            "Raise dropout probability across intermediate feature maps so activation noise remains balanced along deep paths.",
+            "Reduce step learning rate during optimization steps so weight magnitude updates remain small across successive epochs."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Adding an identity shortcut (e.g., y = f(x) + x) fundamentally changes the backpropagation path.\nLinear Path Propagation: The constant identity term guarantees that a clean, un-multiplied linear pathway exists directly from the loss back to any intermediate layer.\nCovariance Impact: Instead of decaying exponentially, the gradient covariance in residual-style architectures decays sublinearly depending on scaling factors). This preserves spatial correlation and keeps the covariance matrix well-conditioned even at extreme depths."
+            }
+          ],
+          "editorial_note": "CONTRADICTORY SOURCE QUESTION: the stem explicitly forbids adding skip paths, but official option A adds an identity bypass. Therefore A violates the stated constraint. None of B-D is the stated architectural remedy for gradient shattering. A would be appropriate if the no-skip-path restriction were removed. Preserve A as the official key only; the literal question has no valid listed answer."
+        },
+        {
+          "number": 28,
+          "topic": "Residual learning and degradation",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "A researcher observes that increasing the depth of a plain CNN eventually increases its training error, whereas a ResNet of comparable depth continues to optimize effectively. Which interpretation best explains this behavior?"
+            }
+          ],
+          "options": [
+            "Residual connections preserve earlier representations while allowing deeper layers to learn additional transformations, thereby reducing the risk that useful information is progressively lost across many nonlinear layers.",
+            "Residual connections reformulate the desired transformation relative to the block input, making it easier for added layers to represent mappings close to an identity transformation when substantial modification is unnecessary.",
+            "Residual connections provide an alternative route for activations and gradients, making the optimization landscape smoother and ensuring that deeper networks converge toward solutions at least as accurate as shallower networks.",
+            "Residual connections combine transformed and untransformed representations at each block, enabling deeper networks to reuse previously extracted features rather than repeatedly reconstructing them through successive convolutional operations."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "ResNet does not require every added block to learn a completely new mapping from scratch. Instead, the block learns a transformation relative to its input.\nIf the extra layers are not useful, the residual part can become very small, so the block behaves nearly like an identity mapping. This prevents unnecessary deeper layers from degrading the already useful representation.\nThat is why B best explains why ResNet can optimize very deep networks more effectively than a plain CNN.\nThe other options mention valid benefits of skip connections, but they do not explain the degradation problem as directly as option B."
+            }
+          ]
+        },
+        {
+          "number": 29,
+          "topic": "Inception bottlenecks",
+          "xp": 4,
+          "question": [
+            {
+              "type": "text",
+              "text": "You are designing a custom lightweight computer vision architecture inspired by the GoogLeNet (Inception v1) module. Your goal is to process an input feature map of shape 56 × 56 × 256 through a naive multi-scale feature extractor that applies 1×1, 3×3, and 5×5 convolutions in parallel, followed by a 3×3 max pooling branch. \nHowever, running 3×3 and 5×5 convolutions directly on 256 input channels requires a massive number of floating-point operations (FLOPs).\nTo redesign this naive block into a computationally efficient Inception module without dropping spatial resolution or reducing the number of parallel branches, which architectural construction should you implement?"
+            }
+          ],
+          "options": [
+            "Insert 1×1 convolutions with fewer filters (e.g., 64) before the 3×3 and 5×5 convolutions, and after the 3×3 max pooling layer, to reduce input channel depth before heavy spatial operations.",
+            "Replace all 3×3 and 5×5 2D spatial convolutions with 1×1 3D depthwise convolutions, then concatenate their feature maps along the spatial dimension.",
+            "Place a single 3×3 average pooling layer at the very beginning of the block to downsample spatial dimensions (56×56 → 28×28) before feeding the feature map into all parallel convolutional branches.",
+            "Append 1×1 convolutions immediately after the 3×3 and 5×5 convolutions to shrink output channel depth back down to match the input channel depth."
+          ],
+          "official_answer": "A",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "The core innovation of the Inception module (GoogLeNet) is the use of 1 x 1 convolutions as bottleneck layers for dimensionality reduction. Placing a 1 x 1 convolution before high-cost spatial convolutions (3 x 3 and 5 x 5) reduces the channel depth (e.g., from 256 down to 64), dramatically cutting the total FLOPs. For the max pooling path, the 1 x 1 convolution is placed after pooling to compress the channel depth of the pooled output."
+            }
+          ]
+        },
+        {
+          "number": 30,
+          "topic": "Evaluation mode versus autograd",
+          "xp": 6,
+          "question": [
+            {
+              "type": "text",
+              "text": "The following code shows an evaluation loop for a trained custom PyTorch model containing nn.Dropout and nn.BatchNorm2d layers. The team wrote the following code to compute test loss:"
+            },
+            {
+              "type": "code",
+              "text": "import torch\n\ndef evaluate_model(model, test_loader, criterion):\n    # Set evaluation mode\n    model.eval()\n    total_loss = 0.0\n    for inputs, labels in test_loader:\n        # Forward pass\n        outputs = model(inputs)\n        loss = criterion(outputs, labels)\n        total_loss += loss.item()\n    return total_loss / len(test_loader)"
+            },
+            {
+              "type": "text",
+              "text": "Evaluate this evaluation function. What is the main issue with this implementation, and how will it affect execution?"
+            }
+          ],
+          "options": [
+            "model.eval() disables gradient tracking, so calling loss.item() will raise a RuntimeError because the gradient history was not calculated.",
+            "The code unnecessarily tracks gradient history, leading to high memory consumption and slower execution during inference.",
+            "model.eval() freezes model weights, but nn.BatchNorm2d will still continue to compute and update its running mean and variance statistics on the test data.",
+            "model.eval() only affects top-level layers; child sub-modules like nn.Dropout inside custom sub-networks will remain in training mode unless .eval() is called on them individually."
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "Calling model.eval() changes the behavior of layers like nn.Dropout (deactivates dropping) and nn.BatchNorm2d (uses stored running stats instead of batch stats). However, model.eval() does NOT stop PyTorch from tracking gradients or building the autograd computation graph. To disable gradient computation and save memory/GPU VRAM during evaluation, you must wrap the loop in with torch.no_grad(): or torch.inference_mode()"
+            }
+          ],
+          "editorial_note": "model.eval() recursively changes Dropout/BatchNorm behavior; torch.no_grad() or torch.inference_mode() separately disables autograd. This loop builds a graph for each forward pass, but without retained references it does not necessarily accumulate every batch graph. Also, averaging batch means equally can misweight a smaller final batch; weight losses by batch size for a true sample mean."
+        }
+      ],
+      "question_count": 30,
+      "raw_total_xp": 118
+    },
+    {
+      "title": "DL | Contest 2 | Revision Quiz",
+      "date": "27 November 2026 (assessment detail)",
+      "id": "391x0h93ral4",
+      "filename": "Contest_02_2026_Revision_Quiz_Solutions",
+      "key": "contest2",
+      "source_url": "https://my.newtonschool.co/course/p2ldwy3iv8m9/assessment/391x0h93ral4",
+      "questions": [
+        {
+          "number": 1,
+          "topic": "Imbalanced classification metrics",
+          "xp": 1,
+          "question": [
+            {
+              "type": "text",
+              "text": "A fraud detection dataset has 98% legitimate and 2% fraudulent transactions. Which metric is most appropriate to evaluate the classifier, and why?"
+            }
+          ],
+          "options": [
+            "Accuracy, because it is the most commonly used metric",
+            "Precision-Recall AUC (or F1-score), because accuracy is misleading when classes are highly imbalanced and we care about correctly identifying the minority (fraud) class",
+            "Mean Squared Error, since it penalizes misclassification",
+            "R-squared, since it measures goodness of fit"
+          ],
+          "official_answer": "B",
+          "source_explanation": [
+            {
+              "type": "text",
+              "text": "With 98% negatives, a trivial always-predict-legitimate model achieves 98% accuracy while catching zero fraud. Precision-Recall AUC or F1-score focus on the positive (minority) class performance, better reflecting real-world usefulness for imbalanced problems."
+            }
+          ],
+          "editorial_note": "The archive contains only this one exposed revision question. The course list dates the entry 22 November 2026, but the assessment detail shows 27 November 2026. Its question has a raw 1 XP denominator while the list shows 2 XP. PR-AUC summarizes precision/recall over thresholds; F1 evaluates one chosen threshold. Use the fraud class as the positive class and consider error costs when choosing that threshold."
+        }
+      ],
+      "question_count": 1,
+      "raw_total_xp": 1
+    }
+  ]
+}
