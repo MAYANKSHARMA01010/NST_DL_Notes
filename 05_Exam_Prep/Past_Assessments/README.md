@@ -4,12 +4,10 @@ All three quiz entries exposed in the [DL course contest archive](https://my.new
 
 | Assessment | Test date | Questions | Files |
 | --- | --- | ---: | --- |
-| Contest 1, 2024 batch | 11 September 2026 | 30 | [PDF](Contest_01_2026_Quiz_Solutions.pdf) · [Markdown](Contest_01_2026_Quiz_Solutions.md) |
-| Midsemester quiz | 14 October 2026 | 30 | [PDF](Mid_Sem_2026_Quiz_Solutions.pdf) · [Markdown](Mid_Sem_2026_Quiz_Solutions.md) |
-| Contest 2, request-created revision entry | Detail: 27 November 2026; course list: 22 November 2026 | 1 | [PDF](Contest_02_2026_Revision_Quiz_Solutions.pdf) · [Markdown](Contest_02_2026_Revision_Quiz_Solutions.md) |
-| **All three quizzes** | **61 questions, 244 options** | **61** | **[Combined PDF](All_DL_Quiz_Solutions.pdf)** |
+| Contest 1, 2024 batch | 11 September 2026 | 30 | [PDF](Contest_01_2026_Quiz_Solutions.pdf) |
+| Midsemester quiz | 14 October 2026 | 30 | [PDF](Mid_Sem_2026_Quiz_Solutions.pdf) |
+| Contest 2, request-created revision entry | Detail: 27 November 2026; course list: 22 November 2026 | 1 | [PDF](Contest_02_2026_Revision_Quiz_Solutions.pdf) |
 
-[Quick answer key (CSV)](Answer_Key.csv) · [Structured question bank](quiz_bank.json)
 
 ## Coverage
 
@@ -29,16 +27,6 @@ Two questions require particular care:
 Other notes qualify task-dependent pooling claims, sigmoid endpoints, two-class softmax, minibatch counts, initialization and evaluation-loss averaging.
 
 Raw question XP totals are 100, 118 and 1 respectively. The Contest 2 course card shows 2 XP and a different date from the detail page; these inconsistencies are documented rather than silently reconciled.
-
-## Rebuild
-
-From the repository root, in a Python environment with `reportlab`, `matplotlib`, `pillow` and `pypdf` installed:
-
-```bash
-python scripts/build_dl_quiz_pdfs.py
-```
-
-The builder reads `quiz_bank.json` and the three original diagrams in `assets/`. It regenerates the PDFs, Markdown copies and CSV key without a browser, account credentials or network access. Formula renders are temporary files under `tmp/pdfs/dl_quiz_build/`.
 
 ## Original assessment links
 
