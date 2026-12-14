@@ -1,7 +1,7 @@
 # Deep Learning (CSA01C3302) End-Semester Master Study Guide
 
 **Course:** Deep Learning (`CSA01C3302`) · **B.Tech CS & AI (Batch 2024, Semester V)**  
-**Official Reference:** [Official Exam Pattern & Syllabus Summary](../05_Exam_Prep/endsem.txt)
+**Official References:** [Official Exam Pattern & Syllabus Summary](../05_Exam_Prep/endsem.txt) · [Exam Structure PDF](../05_Exam_Prep/Official_Syllabus/Deep%20Learning%20End-Semester%20Examination%20Structure%20%26%20Syllabus.pdf) · [Blueprint PDF](../05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Structure.pdf) · [Syllabus PDF](../05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Syllabus.pdf) · [Topic Tree PDF](../05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Topic%20Tree.pdf)
 
 ---
 
@@ -9,19 +9,20 @@
 
 | Component | Marks | Duration | Structure & Rules |
 | :--- | :---: | :---: | :--- |
-| **Part I: System-Based Coding Examination** | **60** | 1 hr 30 min | **4 coding questions** covering forward/backprop, optimizers, CNN shapes & receptive fields, RNN/LSTM sequence models, attention calculations, transfer learning, autoencoders/VAEs, fine-tuning/LoRA & quantization. |
+| **Part I: System-Based Coding Examination** | **60** | 1 hr 30 min | **4 coding questions** covering forward/backprop, optimizer updates & advanced optimizers, CNN shapes & receptive fields, **Text Representation (`TF-IDF`, `CBOW`, `BoW`)**, RNN/LSTM sequence models, attention calculations, Transformer fine-tuning, transfer learning, and autoencoder losses. |
 | **Part II: Written Examination — Section A** | **20** | 1 hr 30 min *(total written)* | **20 × 1 mark Objective:** 5 MCQs + 5 Match the Following + 5 Fill in the Blanks + 5 True/False. **Calculator allowed.** |
-| **Part II: Written Examination — Section B** | **20** | *(shared 1 hr 30 min)* | **Conceptual & Numerical Questions:** Derivations, architecture tradeoffs, shape/parameter/attention/KL numericals. |
+| **Part II: Written Examination — Section B** | **20** | *(shared 1 hr 30 min)* | **Conceptual & Numerical Questions:** Short analytical answers, derivations, architecture/comparison problems, coding/pseudocode. |
 
-> **Weightage Rule:** Topics taught **after the Mid-Semester Examination** (CNNs & Deep Architectures, Sequence Modelling & NLP, Attention & Transformers, Vision Transformers, Autoencoders & VAEs, and Fine-tuning/LoRA/Quantization) carry **more weightage** than Pre-MidSem topics.
+> **Weightage & Scope Note:** Topics taught **after the Mid-Semester Examination** carry **more weightage** than Pre-MidSem topics. Note that the updated Dec 14 [Topic Tree PDF](../05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Topic%20Tree.pdf) ends at **Autoencoders (`Bottleneck`, `latent representation`, `Sparse Autoencoders`)**, while [Blueprint PDF](../05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Structure.pdf) also lists **VAE theory basics & autoencoder losses**.
 
 ### End-Sem Prep Toolkit (`05_Exam_Prep/`)
 | Resource | Purpose |
 | :--- | :--- |
-| [Official Pattern Summary](../05_Exam_Prep/endsem.txt) | Exact paper split, Section A/B breakdown, and unit/coding coverage checklist |
-| [Coding Exam Practice Notebook](../05_Exam_Prep/DL_Practice_Coding_Exam.ipynb) & [Guide](../05_Exam_Prep/DL_Practice_Coding_Exam_Guide.md) | **60% Weightage Prep:** 6 exam-style PyTorch problems with starter cells, assertions, and reference solutions |
+| [Official Pattern Summary](../05_Exam_Prep/endsem.txt) & [Official PDFs](../05_Exam_Prep/Official_Syllabus/) | Exact paper split, Section A/B breakdown, and unit/coding coverage checklist |
+| [Coding Exam Practice Notebook](../05_Exam_Prep/DL_Practice_Coding_Exam.ipynb) & [Guide](../05_Exam_Prep/DL_Practice_Coding_Exam_Guide.md) | **60% Weightage Prep:** 7 exam-style PyTorch/NumPy problems (including BoW/TF-IDF/CBOW) with starter cells, assertions, and reference solutions |
 | [Objective Practice Bank (PDF)](../05_Exam_Prep/DL_Practice_Objective_Bank.pdf) ([MD](../05_Exam_Prep/DL_Practice_Objective_Bank.md)) | **Section A Prep:** 25 MCQs, 4 Match sets (20 pairs), 15 Fill-in-the-blanks, 15 True/False + Answer Key |
 | [Subjective & Numerical Bank (PDF)](../05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.pdf) ([MD](../05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.md)) | **Section B Prep:** 24 derivations/conceptual questions (Q1–Q24) + 18 hand-calculation numericals (N1–N18) + Step-by-step Key |
+| [Past Quiz Archive](../05_Exam_Prep/Past_Assessments/README.md) | Contest 1 (30 Qs), Midsemester (30 Qs), and Contest 2 Revision (1 Q) PDFs with official keys & worked notes |
 
 ---
 

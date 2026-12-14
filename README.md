@@ -28,7 +28,7 @@ DL/
 ├── 03_HTML_Visualizations/    # Web-based explorables, interactive tools, & visual analogies
 │   └── Ashwin_Tewary_Presentations/ # Complete offline interactive presentations (CNN, ResNet, RNN, Text, Attention)
 ├── 04_Notebooks/              # Complete Jupyter & Google Colab curriculum (Labs 00 through 20 + Contests)
-│   ├── Lab_00_PyTorch_Basics/                           # (includes Solved/)
+│   ├── Lab_00_PyTorch_Basics/                           # (includes Solved/ & Practice_PyTorch.ipynb)
 │   ├── Lab_01_Perceptrons_and_XOR/                       # (includes Solved/)
 │   ├── Lab_02_Activation_Functions/                      # (includes Solved/)
 │   ├── Lab_03_ReLU_ELU_Softmax_and_Autograd/             # (includes Solved/)
@@ -51,13 +51,13 @@ DL/
 │   ├── Lab_20_Autoencoders_and_ViT/                     # Autoencoders & Vision Transformers (ViT) labs
 │   ├── Kaggle_Competition_01_Flagged_or_Fraud_14_Sep_2026/ # In-class Kaggle competition, dataset & solution
 │   │   └── Materials/                                  # Instructor card code, reference solutions, and guides
-│   └── Pratice/
-├── 05_Exam_Prep/              # End-Semester Exam Pattern, Coding Exam Prep, Objective & Subjective/Numerical Banks
-│   ├── Past_Assessments/                          # All 3 DL quiz entries: 61 questions, official keys & worked explanations
-│   ├── endsem.txt                                  # Official End-Sem exam pattern, 60/40 split & syllabus units
-│   ├── DL_Practice_Coding_Exam.ipynb               # 60-mark System-Based Coding Exam prep (6 PyTorch problems + solutions)
-│   ├── DL_Practice_Coding_Exam_Guide.md            # Coding exam checklist, PyTorch boilerplate & pitfalls
-│   ├── DL_Practice_Objective_Bank.pdf              # Section A (MCQ, Match, Fill-in-the-blanks, T/F) + Answer Key (.md/.pdf)
+├── 05_Exam_Prep/              # End-Semester Exam Pattern, Official PDFs, Past Quizzes & Prep Banks
+│   ├── Official_Syllabus/                            # Official Structure, Syllabus & Topic Tree PDFs
+│   ├── Past_Assessments/                             # All 3 DL quiz entries: 61 questions, official keys & worked explanations
+│   ├── endsem.txt                                    # Official End-Sem exam pattern, 60/40 split & syllabus units
+│   ├── DL_Practice_Coding_Exam.ipynb                 # 60-mark System-Based Coding Exam prep (7 PyTorch/NLP problems + solutions)
+│   ├── DL_Practice_Coding_Exam_Guide.md              # Coding exam checklist, PyTorch boilerplate & pitfalls
+│   ├── DL_Practice_Objective_Bank.pdf                # Section A (MCQ, Match, Fill-in-the-blanks, T/F) + Answer Key (.md/.pdf)
 │   └── DL_Practice_Subjective_and_Numerical_Bank.pdf # Section B (24 derivations + 18 numericals) + Answer Key (.md/.pdf)
 ├── docs/                      # Course documentation, End-Sem master guide & deep dives
 │   ├── 00_DL_EndSem_Master_Study_Guide.md          # Master End-Sem study guide (Units 1–8 + AI Engineering, formulas & links)
@@ -86,6 +86,7 @@ DL/
 | **Lab Notebook** | [Lab_00_PyTorch_Coding_Demonstration.ipynb](04_Notebooks/Lab_00_PyTorch_Basics/Lab_00_PyTorch_Coding_Demonstration.ipynb) | Lab 0: PyTorch tensor fundamentals demonstration |
 | **Lab Notebook (Solved)** | [Lab_00_PyTorch_Coding_Demonstration_Solved.ipynb](04_Notebooks/Lab_00_PyTorch_Basics/Solved/Lab_00_PyTorch_Coding_Demonstration_Solved.ipynb) | Lab 0: Fully solved and executed key |
 | **Lab Notebook** | [Lab_00_PyTorch_Classroom_Demonstration.ipynb](04_Notebooks/Lab_00_PyTorch_Basics/Lab_00_PyTorch_Classroom_Demonstration.ipynb) | Lab 0: Classroom PyTorch tensor creation and GPU acceleration |
+| **Practice Notebook** | [Practice_PyTorch.ipynb](04_Notebooks/Lab_00_PyTorch_Basics/Practice_PyTorch.ipynb) | Quick PyTorch tensor rank, shape & operations scratchpad |
 | **Lab Notebook** | [Lab_01_Part_1_XOR_Problem_Why_We_Need_Hidden_Layers.ipynb](04_Notebooks/Lab_01_Perceptrons_and_XOR/Lab_01_Part_1_XOR_Problem_Why_We_Need_Hidden_Layers.ipynb) | Demonstrating linear inseparability of XOR |
 | **Lab Notebook** | [Lab_01_Part_2_Shallow_Neural_Networks_1D.ipynb](04_Notebooks/Lab_01_Perceptrons_and_XOR/Lab_01_Part_2_Shallow_Neural_Networks_1D.ipynb) | Shallow neural networks on 1D continuous functions |
 | **Lab Notebook** | [Lab_01_Part_3_XOR_Problem_Perceptron_to_MLP.ipynb](04_Notebooks/Lab_01_Perceptrons_and_XOR/Lab_01_Part_3_XOR_Problem_Perceptron_to_MLP.ipynb) | Lab 1: AND/OR gates with single perceptron and XOR with MLP |
@@ -416,8 +417,8 @@ Official keys are preserved. Separately labeled study notes flag source contradi
 | Resource | File | Description |
 | :--- | :--- | :--- |
 | **Master End-Sem Study Guide** | [00_DL_EndSem_Master_Study_Guide.md](docs/00_DL_EndSem_Master_Study_Guide.md) | Complete Units 1–8 + Deployment study guide, study order, formula sheets, and cross-links |
-| **Official Structure & Syllabus** | [endsem.txt](05_Exam_Prep/endsem.txt) | Official paper split, 8-unit syllabus, blueprint, and complete topic coverage |
-| **System-Based Coding Prep (60M)** | [DL_Practice_Coding_Exam.ipynb](05_Exam_Prep/DL_Practice_Coding_Exam.ipynb) · [Guide](05_Exam_Prep/DL_Practice_Coding_Exam_Guide.md) | 6 PyTorch exam problems (MLP, Regularization, ResNet/CNN, Bi-LSTM+Attention, Transformer+ViT, VAE+LoRA) with solutions |
+| **Official Structure & Syllabus** | [endsem.txt](05_Exam_Prep/endsem.txt) · [Exam Structure PDF](05_Exam_Prep/Official_Syllabus/Deep%20Learning%20End-Semester%20Examination%20Structure%20%26%20Syllabus.pdf) · [Blueprint PDF](05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Structure.pdf) · [Syllabus PDF](05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Syllabus.pdf) · [Topic Tree PDF](05_Exam_Prep/Official_Syllabus/Deep_Learning_EndSem_Syllabus%20-%20Topic%20Tree.pdf) | Official paper split, 8-unit syllabus, blueprint, and complete topic coverage |
+| **System-Based Coding Prep (60M)** | [DL_Practice_Coding_Exam.ipynb](05_Exam_Prep/DL_Practice_Coding_Exam.ipynb) · [Guide](05_Exam_Prep/DL_Practice_Coding_Exam_Guide.md) | 7 PyTorch/NLP exam problems (MLP, Regularization, ResNet/CNN, Bi-LSTM+Attention, Transformer+ViT, VAE+LoRA, BoW/TF-IDF/CBOW) with solutions |
 | **Objective Question Bank (20M)** | [DL_Practice_Objective_Bank.pdf](05_Exam_Prep/DL_Practice_Objective_Bank.pdf) ([Markdown](05_Exam_Prep/DL_Practice_Objective_Bank.md)) | 25 MCQs, 4 Match sets (20 pairs), 15 Fill-in-the-blanks, 15 True/False + Answer Key |
 | **Subjective & Numerical Bank (20M)** | [DL_Practice_Subjective_and_Numerical_Bank.pdf](05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.pdf) ([Markdown](05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.md)) | 24 conceptual/derivation questions (Q1–Q24) + 18 calculator-ready numericals (N1–N18) + Step-by-step Key |
 

@@ -12,10 +12,12 @@ OFFICIAL EXAMINATION STRUCTURE (2 Components)
 1. Part I: System-Based Coding Examination — 60 Marks (60% Weightage)
    - Questions: 4 coding questions
    - Duration: 1 hour 30 minutes
-   - Coverage (from Deep_Learning_EndSem_Syllabus.xlsx):
-     * Forward & backward propagation; optimizer updates; CNN output dimensions & receptive fields
-     * RNN or LSTM sequence processing; attention calculations; transfer learning & autoencoder losses
-     * Transformer fine-tuning, LoRA-style adaptation, quantization or deployment pseudocode/code
+   - Official Coding & Pseudocode Coverage (Deep_Learning_EndSem_Syllabus - Structure.pdf):
+     * Forward and backward propagation; optimizer updates; Advance optimizer
+     * CNN; CNN output dimensions and receptive fields
+     * Text Representation: TF-IDF, CBOW, Bag of Words (BoW)
+     * RNN and LSTM sequence processing; attention calculations (Bahdanau, Luong, self-attention)
+     * Transformer fine-tuning; transfer learning and autoencoder losses
 
 2. Part II: Written Examination — 40 Marks (40% Weightage)
    - Duration: 1 hour 30 minutes
@@ -26,12 +28,13 @@ OFFICIAL EXAMINATION STRUCTURE (2 Components)
      * Fill in the Blanks:               5 questions × 1 = 5 marks
      * True / False Statements:          5 questions × 1 = 5 marks
    - Section B: Conceptual and Numerical Questions — 20 marks
+     * Short analytical answers, derivation, comparison & architecture problems, coding or pseudocode
 
 Weightage Rule:
 Topics covered in lectures conducted AFTER the Mid-Semester Examination carry MORE weightage than those covered before the Mid-Semester Examination.
 
 ====================================================================
-OFFICIAL SYLLABUS UNITS (Deep_Learning_EndSem_Syllabus.xlsx)
+OFFICIAL SYLLABUS UNITS (Syllabus.pdf, Structure.pdf & Topic Tree.pdf)
 ====================================================================
 
 Unit 1. Feed-Forward Neural Networks (Lectures 1–4)
@@ -54,31 +57,29 @@ Unit 4. Convolutional Neural Networks (Lectures 10–12)
   Filters/kernels, stride, padding, feature maps, pooling, receptive field,
   translation invariance, AlexNet, VGG, shattered gradients, residual connections,
   ResNet, Inception, depthwise separable convolutions, transfer learning
-  (pretrained models, feature extraction, freezing, data augmentation).
+  (pretrained models, feature extraction, freezing, data augmentation, CNN limitations).
 
 Unit 5. Sequence Modelling and NLP (Lectures 13–16)
   Sequential data, RNN unrolling, long-term dependencies, LSTM, GRU,
-  bidirectional RNNs, tokenization, BoW, TF-IDF, word embeddings (CBOW, GloVe),
+  bidirectional networks, tokenization, BoW, TF-IDF, word embeddings (CBOW, GloVe),
   Encoder-Decoder architecture, context vector bottleneck,
   Bahdanau (additive) & Luong (multiplicative) attention, cross-attention.
 
 Unit 6. Transformers (Lectures 17–19)
   Dot-product & scaled self-attention, attention coefficients, positional encoding,
   multi-head attention, transformer layers, Layer Normalization, masked (causal)
-  self-attention, encoder-only (BERT) vs decoder-only (GPT) families,
+  self-attention, encoder-only (basic) vs decoder-only (basic) families,
   pretraining objectives (MLM / next-token prediction), pretrain-finetune paradigm.
 
 Unit 7. Vision Transformers (Lecture 20)
-  Motivation over CNNs, image patching, linear projection of patches,
-  [CLS] token, positional embeddings, ViT architecture, ViT vs CNN tradeoffs.
+  Image patches, patch projections, patch tokens, [CLS] token, positional embeddings,
+  causal masking, ViT architecture, and comparison with CNNs.
 
 Unit 8. Autoencoders and VAEs (Lectures 21–23)
-  Dimensionality reduction basics, latent space intuition, reconstruction vs generation,
-  undercomplete autoencoders (bottleneck, reconstruction loss), sparse & denoising
-  autoencoders, manifold learning, anomaly detection, VAEs (stochastic encoder/decoder,
-  probabilistic latent space, reparameterization trick, KL divergence, generation).
+  Undercomplete, sparse, and denoising autoencoders; bottleneck & latent representation;
+  reconstruction vs generation, VAE reparameterization, KL divergence, and autoencoder losses.
+  (Note: The Dec 14 Topic Tree PDF focuses on Bottleneck, latent representation, and
+   Sparse Autoencoders; Structure/Syllabus PDFs also mention VAE theory basics & losses.)
 
-Topic Tree Extension — AI Engineering: Deployment & LLM Basics (Lectures 24–25)
-  Transformer fine-tuning, layer freezing, low-rank approximation & LoRA,
-  instruction tuning, knowledge distillation, quantization basics (INT8),
-  edge deployment, model tracking (Weights & Biases).
+Official Source PDFs:
+  See 05_Exam_Prep/Official_Syllabus/ for the 4 official course PDFs.
