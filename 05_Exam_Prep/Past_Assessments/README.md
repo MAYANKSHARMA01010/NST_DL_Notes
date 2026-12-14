@@ -6,6 +6,7 @@ All three quiz entries exposed in the [DL course contest archive](https://my.new
 | --- | --- | ---: | --- |
 | Contest 1, 2024 batch | 11 September 2026 | 30 | [PDF](Contest_01_2026_Quiz_Solutions.pdf) |
 | Midsemester quiz | 14 October 2026 | 30 | [PDF](Mid_Sem_2026_Quiz_Solutions.pdf) |
+| Contest 2, 2024 batch (Set A & Set B) | — | 30 | [Set A](Contest_02_2026_Set_A.pdf) · [Set B](Contest_02_2026_Set_B.pdf) · [Worked Solutions PDF](Contest_02_2026_Solutions.pdf) |
 | Contest 2, request-created revision entry | Detail: 27 November 2026; course list: 22 November 2026 | 1 | [PDF](Contest_02_2026_Revision_Quiz_Solutions.pdf) |
 
 
@@ -13,7 +14,8 @@ All three quiz entries exposed in the [DL course contest archive](https://my.new
 
 - **Contest 1:** PyTorch tensor reductions, parameter counts, XOR, forward/backpropagation calculations, activations, loss functions, gradient descent, momentum, NAG, Adam, AdaGrad and RMSProp.
 - **Midsemester:** gradient variance, batch-size calculations, regularization, dropout, normalization, initialization, CNN filters, pooling, receptive fields, VGG head compatibility, ResNet, Inception and PyTorch evaluation.
-- **Contest 2 revision:** imbalanced fraud classification and precision-recall metrics. Only **one question** is exposed by this entry; it is not represented here as a complete original Contest 2 paper.
+- **Contest 2 (Set A & Set B):** Complete 30-MCQ / 60-mark paper covering pretrained networks, fixed feature extraction, parameter counting, data augmentation invariance (6 vs. 9) & leakage, Vision Transformer motivation over local convs, RNN weight sharing & BPTT vanishing gradients, LSTM forget gate & cell-state numericals ($0.99^{100}$), GRU vs. LSTM & causal streaming, tokenization, BoW, TF-IDF, word embeddings & CBOW, Encoder–Decoder bottleneck, and Bahdanau vs. Luong attention (Set A and Set B contain the same 30 questions in permuted order with shuffled options).
+- **Contest 2 revision:** imbalanced fraud classification and precision-recall metrics. Only **one question** is exposed by this LMS entry; it complements the full Contest 2 Set A/B papers above.
 
 ## Reading the answers
 

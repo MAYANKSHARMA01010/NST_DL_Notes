@@ -22,7 +22,7 @@
 | [Coding Exam Practice Notebook](../05_Exam_Prep/DL_Practice_Coding_Exam.ipynb) & [Guide](../05_Exam_Prep/DL_Practice_Coding_Exam_Guide.md) | **60% Weightage Prep:** 7 exam-style PyTorch/NumPy problems (including BoW/TF-IDF/CBOW) with starter cells, assertions, and reference solutions |
 | [Objective Practice Bank (PDF)](../05_Exam_Prep/DL_Practice_Objective_Bank.pdf) ([MD](../05_Exam_Prep/DL_Practice_Objective_Bank.md)) | **Section A Prep:** 25 MCQs, 4 Match sets (20 pairs), 15 Fill-in-the-blanks, 15 True/False + Answer Key |
 | [Subjective & Numerical Bank (PDF)](../05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.pdf) ([MD](../05_Exam_Prep/DL_Practice_Subjective_and_Numerical_Bank.md)) | **Section B Prep:** 24 derivations/conceptual questions (Q1–Q24) + 18 hand-calculation numericals (N1–N18) + Step-by-step Key |
-| [Past Quiz Archive](../05_Exam_Prep/Past_Assessments/README.md) | Contest 1 (30 Qs), Midsemester (30 Qs), and Contest 2 Revision (1 Q) PDFs with official keys & worked notes |
+| [Past Quiz Archive](../05_Exam_Prep/Past_Assessments/README.md) | Contest 1 (30 Qs), Midsemester (30 Qs), **Contest 2 Set A & Set B (30 Qs + [Worked Solutions](../05_Exam_Prep/Past_Assessments/Contest_02_2026_Solutions.pdf))**, and Contest 2 Revision (1 Q) |
 
 ---
 

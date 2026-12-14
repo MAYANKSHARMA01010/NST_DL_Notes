@@ -400,10 +400,11 @@ DL/
 
 Each quiz has its own PDF containing complete questions, all options, official answers, original diagrams and worked explanations. [Archive index and source notes](05_Exam_Prep/Past_Assessments/README.md).
 
-| Assessment | Date | Questions | Solutions |
+| Assessment | Date | Questions | Solutions / Papers |
 | :--- | :--- | ---: | :--- |
 | Contest 1, 2024 batch | 11 September 2026 | 30 | [PDF](05_Exam_Prep/Past_Assessments/Contest_01_2026_Quiz_Solutions.pdf) |
 | Midsemester quiz | 14 October 2026 | 30 | [PDF](05_Exam_Prep/Past_Assessments/Mid_Sem_2026_Quiz_Solutions.pdf) |
+| Contest 2, 2024 batch (Set A & Set B) | — | 30 | [Set A](05_Exam_Prep/Past_Assessments/Contest_02_2026_Set_A.pdf) · [Set B](05_Exam_Prep/Past_Assessments/Contest_02_2026_Set_B.pdf) · [Worked Solutions PDF](05_Exam_Prep/Past_Assessments/Contest_02_2026_Solutions.pdf) |
 | Contest 2, request-created revision | List: 22 November; detail: 27 November 2026 | 1 exposed | [PDF](05_Exam_Prep/Past_Assessments/Contest_02_2026_Revision_Quiz_Solutions.pdf) |
 
 Official keys are preserved. Separately labeled study notes flag source contradictions, including Contest 1 Q27 and midsemester Q27. The Contest 2 revision entry currently exposes only one question.
